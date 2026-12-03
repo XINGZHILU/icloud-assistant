@@ -1,5 +1,5 @@
 caldav
-mcp>=1.26,<3
+mcp>=2,<3
 pydantic
 icalendar
 requests

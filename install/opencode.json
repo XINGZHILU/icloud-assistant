@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "icloud-assistant": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from", "git+https://github.com/XINGZHILU/personal-assistant",
+        "icloud-assistant-mcp"
+      ],
+      "enabled": true
+    }
+  }
+}

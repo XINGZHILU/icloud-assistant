@@ -2,7 +2,7 @@ from typing import TypedDict
 
 from pyicloud.services.reminders import RemindersList
 
-from personal_assistant.apple_reminder.client import login
+from icloud_assistant.icloud import login
 
 
 class RemindersListDict(TypedDict):

@@ -1,7 +1,7 @@
 [project]
-name = "personal-assistant"
+name = "icloud-assistant"
 version = "0.2.0"
-description = "Personal Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars and lecture timetable."
+description = "iCloud Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars, reminders and notes."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Xingzhi Lu" }]
@@ -10,10 +10,6 @@ requires-python = ">=3.10"
 dependencies = [
     "mcp>=1.26,<3",
     "pydantic>=2",
-    "caldav>=3,<4",
-    "icalendar>=6",
-    "recurring-ical-events>=3",
-    "requests",
     "python-dotenv",
     "pyicloud>=2026.11",
     "keyring",
@@ -21,15 +17,15 @@ dependencies = [
 ]
 
 [project.scripts]
-personal-assistant-mcp = "personal_assistant.server:main"
-personal-assistant-signin = "personal_assistant.apple_reminder.client:main"
+icloud-assistant-mcp = "icloud_assistant.server:main"
+icloud-assistant-signin = "icloud_assistant.icloud:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["personal_assistant"]
+packages = ["icloud_assistant"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

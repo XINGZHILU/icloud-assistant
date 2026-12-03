@@ -8,8 +8,8 @@ variable wins:
 2. ``$PLUGIN_DATA/credentials.env``: the plugin's private data folder in
    nanobot (and Codex, where it passes PLUGIN_DATA).
 3. ``$CLAUDE_PLUGIN_DATA/credentials.env``: the plugin's data folder in Claude Code.
-4. ``~/.personal-assistant/credentials.env``: works in every host. On Windows
-   this is ``%USERPROFILE%\\.personal-assistant\\credentials.env``.
+4. ``~/.icloud-assistant/credentials.env``: works in every host. On Windows
+   this is ``%USERPROFILE%\\.icloud-assistant\\credentials.env``.
 5. ``.env`` in the plugin folder, next to server.py.
 """
 import io
@@ -18,10 +18,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from personal_assistant.app import ToolError
+from icloud_assistant.app import ToolError
 
 CREDENTIALS_FILE = "credentials.env"
-USER_CONFIG_DIR = Path.home() / ".personal-assistant"
+USER_CONFIG_DIR = Path.home() / ".icloud-assistant"
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 
 

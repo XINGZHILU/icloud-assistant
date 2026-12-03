@@ -59,7 +59,7 @@ async def test_add_timed_reminder_attaches_the_time_zone(call, reminders):
 
 
 async def test_add_timed_reminder_defaults_to_the_servers_zone(call, reminders, monkeypatch):
-    import personal_assistant.apple_reminder.tools as tools
+    import icloud_assistant.apple_reminder.tools as tools
     monkeypatch.setattr(tools, "get_localzone_name", lambda: "Europe/London")
 
     added = await call("add_reminder", list_id="List/job", title="Call", due_date="2026-07-01T09:00:00")

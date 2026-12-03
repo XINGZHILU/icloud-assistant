@@ -1,23 +1,21 @@
 """Shared fixtures: an in-memory MCP client and fake iCloud services.
 
 Tests never reach Apple: the autouse `no_real_services` fixture makes any attempt
-to sign in, open CalDAV, fetch the timetable or touch the keychain fail loudly.
+to sign in, open a network session or touch the keychain fail loudly.
 """
 import json
 from types import SimpleNamespace
 from uuid import uuid4
 
-import icalendar
 import pytest
-import requests
 from mcp import Client
 from pyicloud.services.reminders.models import Reminder, RemindersList
 
-import personal_assistant.apple_reminder.client as reminder_client
-import personal_assistant.apple_reminder.reminder_lists as reminder_lists
-import personal_assistant.apple_reminder.tools as reminder_tools
-import personal_assistant.icloud_calendar.calendars as calendars
-from personal_assistant.server import mcp
+import icloud_assistant.icloud as reminder_client
+import icloud_assistant.apple_reminder.reminder_lists as reminder_lists
+import icloud_assistant.apple_reminder.tools as reminder_tools
+import icloud_assistant.icloud_calendar.client as calendar_client
+from icloud_assistant.server import mcp
 
 
 class ToolCallError(Exception):
@@ -65,8 +63,7 @@ def no_real_services(monkeypatch):
 
     monkeypatch.setattr(reminder_client, "connect", refuse)
     monkeypatch.setattr(reminder_client, "keyring", FakeKeyring())
-    monkeypatch.setattr(calendars, "get_principal", refuse)
-    monkeypatch.setattr(requests, "get", refuse)
+    monkeypatch.setattr(calendar_client, "login", refuse)
     reminder_client.login.cache_clear()
     yield
     reminder_client.login.cache_clear()
@@ -139,68 +136,87 @@ def reminders(monkeypatch) -> FakeReminders:
 
 # --- Calendar --------------------------------------------------------------
 
-class FakeEvent:
-    """Just enough of caldav's Event for the calendar tools."""
-
-    def __init__(self, calendar, component: icalendar.Event):
-        self.calendar = calendar
-        self.icalendar_component = component
-        self.id = str(component["UID"])
-        self.saved = 0
-
-    def get_icalendar_component(self):
-        return self.icalendar_component
-
-    def save(self):
-        self.saved += 1
-
-    def delete(self):
-        self.calendar.events.remove(self)
+def _apple_date(dt):
+    """A 7-element Apple date list (the 7th element isn't parsed back)."""
+    return [dt.strftime("%Y%m%d"), dt.year, dt.month, dt.day, dt.hour, dt.minute, 0]
 
 
-class FakeCalendar:
-    def __init__(self, calendar_id, name):
-        self.id = calendar_id
-        self.name = name
-        self.events: list[FakeEvent] = []
+def make_event(calendar_id, guid, summary, start, end, tz="UTC", **extra):
+    """A raw Apple-format event dict, as the Calendar service returns it."""
+    event = {
+        "title": summary,
+        "tz": tz,
+        "pGuid": calendar_id,
+        "guid": guid,
+        "startDate": _apple_date(start),
+        "endDate": _apple_date(end),
+        "localStartDate": _apple_date(start),
+        "localEndDate": _apple_date(end),
+        "duration": int((end - start).total_seconds() / 60),
+        "allDay": False,
+        "location": "",
+        "url": "",
+        "description": "",
+        "etag": f"etag-{guid}",
+    }
+    event.update(extra)
+    return event
 
-    def get_display_name(self):
-        return self.name
 
-    def add_event(self, dtstart, dtend, summary, location="", description="", rrule=None, uid=None):
-        component = icalendar.Event()
-        component.add("UID", uid or str(uuid4()))
-        component.add("SUMMARY", summary)
-        component.add("DTSTART", dtstart)
-        component.add("DTEND", dtend)
-        if location:
-            component.add("LOCATION", location)
-        if description:
-            component.add("DESCRIPTION", description)
-        if rrule:
-            component.add("RRULE", icalendar.vRecur.from_ical(rrule))
-        event = FakeEvent(self, component)
-        self.events.append(event)
+class FakeCalendarService:
+    """An in-memory stand-in for pyicloud's CalendarService (raw dict API)."""
+
+    def __init__(self):
+        self.collections = [
+            {"guid": "cal-academic", "title": "Academic", "readOnly": False},
+            {"guid": "cal-life", "title": "Life", "readOnly": False},
+        ]
+        self.events: dict[str, dict] = {}
+        self.posts: list[dict] = []
+        self.removed: list[str] = []
+        self._calendar_refresh_url = "https://icloud.example/ca/events"
+        self.session = SimpleNamespace(post=self._post)
+
+    @property
+    def default_params(self):
+        return {"lang": "en-us"}
+
+    def _post(self, url, params=None, json=None):
+        self.posts.append({"url": url, "params": params or {}, "json": json})
+        return SimpleNamespace(json=lambda: {})
+
+    def add(self, **kwargs):
+        event = make_event(**kwargs)
+        self.events[event["guid"]] = event
         return event
 
-    def search(self, start, end, event=True, expand=True):
-        return [e for e in self.events if start <= e.icalendar_component.start < end]
+    def get_calendars(self, as_objs=False):
+        return list(self.collections)
 
-    def get_event_by_uid(self, uid):
-        from caldav.lib.error import NotFoundError
-        for event in self.events:
-            if event.id == uid:
-                return event
-        raise NotFoundError(uid)
+    def get_ctag(self, guid):
+        if guid in {c["guid"] for c in self.collections}:
+            return "ctag-1"
+        raise ValueError("ctag not found.")
+
+    def get_events(self, from_dt=None, to_dt=None, period="month", as_objs=False):
+        return list(self.events.values())
+
+    def get_event_detail(self, pguid, guid, as_obj=False):
+        event = self.events.get(guid)
+        if event is None or event["pGuid"] != pguid:
+            raise IndexError(guid)
+        return event
+
+    def remove_event(self, event):
+        self.removed.append(event.guid)
+        self.events.pop(event.guid, None)
+        return {}
 
 
 @pytest.fixture
-def calendar_account(monkeypatch) -> dict[str, FakeCalendar]:
-    """Fake iCloud calendars, keyed by id, served instead of CalDAV."""
-    cals = {
-        "cal-academic": FakeCalendar("cal-academic", "Academic"),
-        "cal-life": FakeCalendar("cal-life", "Life"),
-    }
-    principal = SimpleNamespace(calendars=lambda: list(cals.values()))
-    monkeypatch.setattr(calendars, "get_principal", lambda: principal)
-    return cals
+def calendar_account(monkeypatch) -> FakeCalendarService:
+    """Fake iCloud Calendar service, served instead of pyicloud's session."""
+    fake = FakeCalendarService()
+    api = SimpleNamespace(calendar=fake)
+    monkeypatch.setattr(calendar_client, "login", lambda: api)
+    return fake

@@ -1,11 +1,11 @@
 {
   "servers": {
-    "personal-assistant": {
+    "icloud-assistant": {
       "type": "stdio",
       "command": "uvx",
       "args": [
         "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-        "personal-assistant-mcp"
+        "icloud-assistant-mcp"
       ]
     }
   }

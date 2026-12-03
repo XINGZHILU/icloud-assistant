@@ -8,7 +8,7 @@
 # no bundle.)
 #
 # 1. Install the server once: uv tool install <this repo or folder>
-#    Use the command below, or the full path to personal-assistant-mcp if
+#    Use the command below, or the full path to icloud-assistant-mcp if
 #    DeepSeek Harness can't find uvx.
 # 2. Append the entry below to your profile's patch file:
 #      desktop app: ~/.dsh/profiles/desktop/cordis.patch.yml
@@ -16,20 +16,20 @@
 #    (Windows: %USERPROFILE%\.dsh\profiles\...). The file is a top-level YAML
 #    list: add this `- insert:` item at the end. Entries with only an `id`
 #    override plugins that already exist; a new plugin must go in `insert`.
-# 3. Restart DeepSeek Harness. Tools appear as mcp__personal-assistant__<tool>.
+# 3. Restart DeepSeek Harness. Tools appear as mcp__icloud-assistant__<tool>.
 #
 # The skill (calendar-access) is only registered by the plugin install above.
 # With this manual patch, copy skills/calendar-access to ~/.dsh/skills/
 # (Windows: %USERPROFILE%\.dsh\skills\) to use it.
 
 - insert:
-    - id: mcp-personal-assistant
+    - id: mcp-icloud-assistant
       name: '@deepseek-ai/dsh-mcp-client'
       config:
-        serverName: personal-assistant
+        serverName: icloud-assistant
         transport: stdio
         command: uvx
         args:
           - --from
           - git+https://github.com/XINGZHILU/personal-assistant
-          - personal-assistant-mcp
+          - icloud-assistant-mcp

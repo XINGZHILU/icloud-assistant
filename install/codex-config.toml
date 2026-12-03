@@ -2,9 +2,9 @@
 # Append to ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
 # Then copy skills/calendar-access to ~/.agents/skills/calendar-access.
 
-[mcp_servers.personal-assistant]
+[mcp_servers.icloud-assistant]
 command = "uvx"
 args = [
   "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-  "personal-assistant-mcp",
+  "icloud-assistant-mcp",
 ]

@@ -1,11 +1,11 @@
 # Hermes Agent (Nous Research).
-# Merge into ~/.hermes/config.yaml, then run: hermes mcp test personal-assistant
+# Merge into ~/.hermes/config.yaml, then run: hermes mcp test icloud-assistant
 # Skill: hermes skills install https://raw.githubusercontent.com/XINGZHILU/personal-assistant/main/skills/calendar-access/SKILL.md
 
 mcp_servers:
-  personal-assistant:
+  icloud-assistant:
     command: uvx
     args:
       - --from
       - git+https://github.com/XINGZHILU/personal-assistant
-      - personal-assistant-mcp
+      - icloud-assistant-mcp

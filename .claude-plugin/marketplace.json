@@ -1,14 +1,14 @@
 {
-  "name": "personal-assistant",
-  "description": "The Personal Assistant plugin for AI agents.",
+  "name": "icloud-assistant",
+  "description": "The iCloud Assistant plugin for AI agents.",
   "owner": {
     "name": "Xingzhi Lu"
   },
   "plugins": [
     {
-      "name": "personal-assistant",
+      "name": "icloud-assistant",
       "source": "./",
-      "description": "Reads the user's iCloud calendars, Apple Reminders and lecture timetable, and writes events and reminders to iCloud."
+      "description": "Reads and writes the user's iCloud — calendar events, reminders and notes."
     }
   ]
 }

@@ -2,15 +2,15 @@
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-
+from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 from pyicloud.services.reminders import Reminder, RemindersList
 from tzlocal import get_localzone_name
 
-from personal_assistant.app import mcp, ToolError
-from personal_assistant.apple_reminder.client import login
-from personal_assistant.apple_reminder.reminder_lists import RemindersListDict, find_list_by_id
-from personal_assistant.apple_reminder.reminders import ReminderDict, reminder_to_dict
+from icloud_assistant.app import mcp
+from icloud_assistant.icloud import login
+from icloud_assistant.apple_reminder.reminder_lists import RemindersListDict, find_list_by_id
+from icloud_assistant.apple_reminder.reminders import ReminderDict, reminder_to_dict
 
 ListId = Annotated[str, Field(
     description=(

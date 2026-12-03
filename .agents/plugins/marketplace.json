@@ -1,11 +1,11 @@
 {
-  "name": "personal-assistant",
+  "name": "icloud-assistant",
   "interface": {
-    "displayName": "Personal Assistant"
+    "displayName": "iCloud Assistant"
   },
   "plugins": [
     {
-      "name": "personal-assistant",
+      "name": "icloud-assistant",
       "source": {
         "source": "url",
         "url": "https://github.com/XINGZHILU/personal-assistant.git"

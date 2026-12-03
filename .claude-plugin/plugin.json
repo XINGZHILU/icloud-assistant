@@ -1,8 +1,8 @@
 {
-  "name": "personal-assistant",
-  "displayName": "Personal Assistant",
+  "name": "icloud-assistant",
+  "displayName": "iCloud Assistant",
   "version": "0.2.0",
-  "description": "A personal assistant for AI agents. Reads the user's iCloud calendars, Apple Reminders and university lecture timetable, and writes events and reminders to iCloud.",
+  "description": "Reads and writes the user's iCloud — calendar events, reminders and notes — for AI agents.",
   "author": {
     "name": "Xingzhi Lu"
   },
@@ -11,7 +11,7 @@
     "calendar",
     "reminders",
     "icloud",
-    "timetable",
+    "notes",
     "productivity"
   ]
 }

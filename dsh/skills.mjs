@@ -6,21 +6,21 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const name = 'personal-assistant-skills'
+export const name = 'icloud-assistant-skills'
 export const inject = ['skills']
 
 const SKILLS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills')
 
 export function apply(ctx) {
   if (typeof ctx.skills?.register !== 'function') {
-    ctx.logger.warn('personal-assistant: this DeepSeek Harness has no ctx.skills.register; skills not registered')
+    ctx.logger.warn('icloud-assistant: this DeepSeek Harness has no ctx.skills.register; skills not registered')
     return
   }
   let entries
   try {
     entries = readdirSync(SKILLS_DIR, { withFileTypes: true })
   } catch {
-    ctx.logger.warn(`personal-assistant: no skills directory at ${SKILLS_DIR}`)
+    ctx.logger.warn(`icloud-assistant: no skills directory at ${SKILLS_DIR}`)
     return
   }
   for (const entry of entries) {
@@ -30,7 +30,7 @@ export function apply(ctx) {
     try {
       ctx.skills.register(parseSkill(readFileSync(file, 'utf8'), file, dir))
     } catch (error) {
-      ctx.logger.warn(`personal-assistant: skipped ${file}: ${error.message}`)
+      ctx.logger.warn(`icloud-assistant: skipped ${file}: ${error.message}`)
     }
   }
 }

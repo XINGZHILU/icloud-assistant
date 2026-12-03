@@ -1,16 +1,24 @@
-"""Calendar tools: iCloud calendars over CalDAV, plus the lecture timetable feed."""
-from typing import Annotated, Literal
-from pydantic import Field
+"""Calendar tools: the user's iCloud calendars through pyicloud's Calendar service."""
 from datetime import datetime
-import recurring_ical_events
-import icalendar
-import requests
-from caldav.lib.error import NotFoundError
+from typing import Annotated
+from zoneinfo import ZoneInfo
 
-from personal_assistant.app import mcp, ToolError
-from personal_assistant.config import require
-from personal_assistant.icloud_calendar.calendars import get_calendar_list, find_calendar
-from personal_assistant.icloud_calendar.events import get_event_dict, get_event_fields
+from pydantic import Field
+from pyicloud.exceptions import PyiCloudAPIResponseException
+from pyicloud.services.calendar import EventObject
+from tzlocal import get_localzone_name
+
+from icloud_assistant.app import mcp, ToolError
+from icloud_assistant.icloud_calendar.calendars import get_calendar_list, find_calendar
+from icloud_assistant.icloud_calendar.client import get_calendar_service, post_event
+from icloud_assistant.icloud_calendar.events import (
+    EventDict,
+    apply_changes,
+    event_to_dict,
+    new_event_dict,
+    split_tz,
+    _apple_to_datetime,
+)
 
 CalendarId = Annotated[str, Field(
     description=(
@@ -20,7 +28,7 @@ CalendarId = Annotated[str, Field(
 )]
 EventId = Annotated[str, Field(
     description=(
-        "ID (UID) of the event, as returned in the 'id' field by get_events, "
+        "ID of the event, as returned in the 'id' field by get_events, "
         "add_event or edit_event."
     ),
 )]
@@ -40,9 +48,8 @@ PeriodEnd = Annotated[datetime, Field(
 EventStart = Annotated[datetime | None, Field(
     description=(
         "When the event starts, as an ISO 8601 date-time such as "
-        "'2026-12-10T14:00:00+00:00'. Include a UTC offset: a time without one "
-        "is saved as a floating time that follows whatever time zone the device is in. "
-        "Pass null to leave it unchanged."
+        "'2026-12-10T14:00:00+00:00'. A time without a UTC offset is read in the "
+        "server's local time zone. Pass null to leave it unchanged."
     ),
 )]
 EventEnd = Annotated[datetime | None, Field(
@@ -64,28 +71,52 @@ Recurrence = Annotated[str | None, Field(
 )]
 
 
+def _calendar_or_fail(calendar_id: str) -> dict:
+    calendar = find_calendar(calendar_id)
+    if calendar is None:
+        raise ToolError(
+            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
+        )
+    return calendar
+
+
+def _event_or_fail(calendar_id: str, event_id: str) -> dict:
+    try:
+        return get_calendar_service().get_event_detail(calendar_id, event_id)
+    except (IndexError, KeyError, PyiCloudAPIResponseException):
+        raise ToolError(f"Event '{event_id}' not found in calendar '{calendar_id}'.")
+
+
+def _aware(dt: datetime) -> datetime:
+    """A comparable instant: naive times are read in the server's local zone."""
+    if dt.tzinfo is not None:
+        return dt
+    return dt.replace(tzinfo=ZoneInfo(get_localzone_name()))
+
+
 @mcp.tool()
-def get_calendars() -> list[dict[Literal["id", "name"], str]]:
+def get_calendars() -> list[dict]:
     """List the user's iCloud calendars, with the IDs other tools take as calendar_id.
 
     Call this first when you don't know a calendar's ID, because get_events,
     add_event and edit_event each need an 'id' from this list. IDs are stable;
     display names ('name') are only for showing the user and can be renamed.
-    Only iCloud calendars are listed. The user's lecture timetable is a separate
-    subscription: read it with get_timetable instead. Calendars from other
-    accounts (Outlook, university Exchange) are not available.
+    Only iCloud calendars are listed — calendars from other accounts (Outlook,
+    Exchange) and local subscribed calendars are not available.
     """
     return [{
-        "id": calendar.id,
-        "name": name
-    } for calendar in get_calendar_list() if (name := calendar.get_display_name())]
+        "id": calendar.get("guid"),
+        "name": calendar.get("title") or calendar.get("guid"),
+        "read_only": bool(calendar.get("readOnly")),
+    } for calendar in get_calendar_list()]
+
 
 @mcp.tool()
 def get_events(
         calendar_id: CalendarId,
         start: PeriodStart,
         end: PeriodEnd,
-) -> list[dict]:
+) -> list[EventDict]:
     """Read the events in one iCloud calendar between two times.
 
     Returns one dict per event with its summary (title), start and end times in
@@ -93,17 +124,30 @@ def get_events(
     each occurrence in the period is listed separately; all occurrences of one
     repeating event share the same id, which refers to the whole series. An
     empty list means the calendar has no events in that period. To see the
-    user's whole schedule, call this once per calendar from get_calendars and
-    also call get_timetable for lectures. Fails if no calendar has that id.
+    user's whole schedule, call this once per calendar from get_calendars.
+    Fails if no calendar has that id.
     """
-    calendar = find_calendar(calendar_id)
-    if calendar is None:
-        raise ToolError(
-            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
-        )
+    _calendar_or_fail(calendar_id)
+    service = get_calendar_service()
+    lo, hi = _aware(start), _aware(end)
+    events = []
+    for raw in service.get_events(lo.replace(tzinfo=None), hi.replace(tzinfo=None)):
+        if raw.get("pGuid") != calendar_id:
+            continue
+        parsed = event_to_dict(raw)
+        tz = raw.get("tz")
+        ev_start = _apple_to_datetime(raw.get("startDate"), tz)
+        ev_end = _apple_to_datetime(raw.get("endDate"), tz)
+        if ev_start is not None and ev_end is not None:
+            if ev_start.tzinfo is None:
+                ev_start = ev_start.replace(tzinfo=ZoneInfo(get_localzone_name()))
+            if ev_end.tzinfo is None:
+                ev_end = ev_end.replace(tzinfo=ZoneInfo(get_localzone_name()))
+            if not (ev_start < hi and ev_end > lo):
+                continue
+        events.append(parsed)
+    return events
 
-    events = calendar.search(start=start, end=end, event=True, expand=True)
-    return [get_event_dict(event) for event in events]
 
 @mcp.tool()
 def add_event(
@@ -112,7 +156,7 @@ def add_event(
             description=(
                 "When the event starts, as an ISO 8601 date-time such as "
                 "'2026-12-10T14:00:00+00:00'. Include a UTC offset: a time without one "
-                "is saved as a floating time that follows whatever time zone the device is in."
+                "is saved in the server's local time zone."
             ),
         )],
         end: Annotated[datetime, Field(
@@ -131,33 +175,36 @@ def add_event(
             description="Notes for the event body. Pass an empty string if there are no notes.",
         )],
         recurrence: Recurrence = None,
-) -> dict:
+) -> EventDict:
     """Create a new event in one of the user's iCloud calendars.
 
     This writes to the user's real calendar and syncs to all their devices, so
     only call it when the user has asked for the event, and confirm the details
     with them first if anything is unclear. Pass recurrence to create a
-    repeating event. It cannot invite attendees or set alerts, and it cannot
-    write to the lecture timetable. To change an existing event, use
-    edit_event. Returns the saved event's details, including its id. Fails if
-    no calendar has that id.
+    repeating event. It cannot invite attendees or set alerts. To change an
+    existing event, use edit_event. Returns the saved event's details,
+    including its id. Fails if no calendar has that id.
     """
-    calendar = find_calendar(calendar_id)
-    if calendar is None:
-        raise ToolError(
-            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
-        )
-
-    event = calendar.add_event(
-        dtstart=start,
-        dtend=end,
+    _calendar_or_fail(calendar_id)
+    start_wall, start_tz = split_tz(start)
+    end_wall, end_tz = split_tz(end)
+    if end_wall <= start_wall:
+        raise ToolError("end must be later than start.")
+    if start_tz != end_tz:
+        raise ToolError("start and end must be in the same time zone.")
+    event = new_event_dict(
+        calendar_id,
         summary=summary,
+        start=start_wall,
+        end=end_wall,
+        tz=start_tz,
         location=location,
         description=description,
-        rrule=recurrence,
+        recurrence=recurrence,
     )
+    post_event(calendar_id, event)
+    return event_to_dict(event)
 
-    return get_event_dict(event)
 
 @mcp.tool()
 def edit_event(
@@ -175,50 +222,38 @@ def edit_event(
             description="New notes for the event body. Pass an empty string to remove them, null to leave them unchanged.",
         )] = None,
         recurrence: Recurrence = None,
-) -> dict:
+) -> EventDict:
     """Change the details of an existing event in one iCloud calendar.
 
     Get the event's id from get_events, or reuse the id add_event returned,
     then pass only the fields to change: every parameter left null keeps its
     current value. For a repeating event, the id refers to the whole series
     and changes apply to every occurrence; this tool cannot change one
-    occurrence alone or delete an event. Call delete_event to delete an event.
+    occurrence alone. Call delete_event to delete an event.
     This writes to the user's real calendar, so confirm the changes with them first
     if anything is unclear. Returns the saved event's details. Fails if no calendar
     or event has that id.
     """
-    calendar = find_calendar(calendar_id)
-    if calendar is None:
-        raise ToolError(
-            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
-        )
-    try:
-        event = calendar.get_event_by_uid(event_id)
-    except NotFoundError:
-        raise ToolError(f"Event '{event_id}' not found in calendar '{calendar_id}'.")
+    _calendar_or_fail(calendar_id)
+    event = _event_or_fail(calendar_id, event_id)
+    updated = apply_changes(
+        dict(event),
+        summary=summary,
+        start=start,
+        end=end,
+        location=location,
+        description=description,
+        recurrence=recurrence,
+    )
+    post_event(calendar_id, updated, etag=event.get("etag"))
+    return event_to_dict(updated)
 
-    component = event.icalendar_component
-    for prop, value in {
-        "SUMMARY": summary,
-        "DTSTART": start,
-        "DTEND": end,
-        "LOCATION": location,
-        "DESCRIPTION": description,
-        "RRULE": recurrence,
-    }.items():
-        if value is not None:
-            component.pop(prop, None)
-            if value != "":
-                component.add(prop, value)
-    event.save()
-
-    return get_event_dict(event)
 
 @mcp.tool()
 def delete_event(
         calendar_id: CalendarId,
         event_id: EventId,
-) -> dict:
+) -> EventDict:
     """Permanently delete an event from one iCloud calendar.
 
     Get the event's id from get_events, or reuse the id add_event returned. For a
@@ -227,46 +262,7 @@ def delete_event(
     restored, so always confirm with the user which event to delete before calling
     this. Returns the deleted event's details. Fails if no calendar or event has that id.
     """
-    calendar = find_calendar(calendar_id)
-    if calendar is None:
-        raise ToolError(
-            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
-        )
-    try:
-        event = calendar.get_event_by_uid(event_id)
-    except NotFoundError:
-        raise ToolError(f"Event '{event_id}' not found in calendar '{calendar_id}'.")
-
-    deleted = get_event_dict(event)
-    event.delete()
-    return deleted
-
-@mcp.tool()
-def get_timetable(
-    start: PeriodStart,
-    end: PeriodEnd,
-) -> list[dict]:
-    """Read the user's university lecture timetable between two times.
-
-    The timetable is a read-only subscription feed, separate from the iCloud
-    calendars, so get_calendars and get_events never include it. Returns one
-    dict per lecture, practical or class with its summary (course name), start
-    and end times, location, description and id. Weekly sessions are expanded,
-    so each occurrence in the period is listed separately. An empty list means
-    nothing is timetabled then, for example outside term.
-    """
-    timetable_url = require("TIMETABLE_ICS_URL").replace("webcal://", "https://", 1)
-    timetable = icalendar.Calendar.from_ical(requests.get(timetable_url, timeout=30).content)
-    events = []
-    for ev in recurring_ical_events.of(timetable).between(start, end):
-        events.append(
-            get_event_fields(
-                ev.get('summary'),
-                ev.start,
-                ev.end,
-                ev.get('location'),
-                ev.get('description'),
-                event_id=ev.get('uid'),
-            )
-        )
-    return events
+    _calendar_or_fail(calendar_id)
+    event = _event_or_fail(calendar_id, event_id)
+    get_calendar_service().remove_event(EventObject(pguid=calendar_id, guid=event_id))
+    return event_to_dict(event)

@@ -1,20 +1,20 @@
 # DeepSeek Harness bundle patch: applied when this package is installed as a plugin.
-# Starts the personal-assistant MCP server through dsh's MCP client.
+# Starts the icloud-assistant MCP server through dsh's MCP client.
 #
 # The server must be installed as a command first (see the README):
 #   uv tool install <this repo or folder>
-# which puts personal-assistant-mcp in ~/.local/bin (Windows: %USERPROFILE%\.local\bin).
+# which puts icloud-assistant-mcp in ~/.local/bin (Windows: %USERPROFILE%\.local\bin).
 # The full path is used because apps started from the Dock or Start menu often
 # don't have that folder on their PATH.
 - insert:
-    - id: mcp-personal-assistant
+    - id: mcp-icloud-assistant
       name: '@deepseek-ai/dsh-mcp-client'
       config:
-        serverName: personal-assistant
+        serverName: icloud-assistant
         transport: stdio
-        command: !!js '(process.env.USERPROFILE || process.env.HOME) + "/.local/bin/personal-assistant-mcp" + (process.platform === "win32" ? ".exe" : "")'
+        command: !!js '(process.env.USERPROFILE || process.env.HOME) + "/.local/bin/icloud-assistant-mcp" + (process.platform === "win32" ? ".exe" : "")'
 
     # Registers the bundled skills/*/SKILL.md with the skill registry, so the
     # skills work without copying them into ~/.dsh/skills by hand.
-    - id: personal-assistant-skills
-      name: 'personal-assistant/dsh/skills.mjs'
+    - id: icloud-assistant-skills
+      name: 'icloud-assistant/dsh/skills.mjs'

@@ -1,11 +1,11 @@
 ---
 name: apple-reminders
-description: Use when you need to access the user's Apple Reminders, either to read what's on them (tasks, to-dos, what's due, what to buy) or to add, complete, change or delete a reminder. Calls the personal-assistant MCP server, which reads and writes the user's iCloud reminders.
+description: Use when you need to access the user's Apple Reminders, either to read what's on them (tasks, to-dos, what's due, what to buy) or to add, complete, change or delete a reminder. Calls the icloud-assistant MCP server, which reads and writes the user's iCloud reminders.
 ---
-# Access the user's reminders with the `personal-assistant` tools
+# Access the user's reminders with the `icloud-assistant` tools
 
 This skill reads and writes the user's Apple Reminders through the reminder
-tools of the `personal-assistant` MCP server. The tools' listed names may
+tools of the `icloud-assistant` MCP server. The tools' listed names may
 have a prefix, such as the server or plugin name; use whichever names your
 tool list shows.
 
@@ -91,16 +91,16 @@ and that they can do it in the Reminders app.
   be in and retry with the exact `id`.
 - **`… is not set`**: `ICLOUD_USER` is missing from the credentials file.
   Pass the message on: it names the file, usually
-  `~/.personal-assistant/credentials.env`.
+  `~/.icloud-assistant/credentials.env`.
 - **A sign-in or two-factor error**: the reminder tools can't ask for a
   password or 2FA code themselves. Pass the message on: the user needs to
-  run `personal-assistant-signin` (or `python -m
-  personal_assistant.apple_reminder.client` from the plugin folder) in a
+  run `icloud-assistant-signin` (or `python -m
+  icloud_assistant.icloud` from the plugin folder) in a
   terminal, which saves a trusted session the tools then reuse.
 - **Anything else**, or the tools aren't in your tool list: tell the user
-  that the `personal-assistant` MCP server isn't working, and include the
+  that the `icloud-assistant` MCP server isn't working, and include the
   error message. Suggest they check that the server or plugin is enabled in
-  their agent app and that the app's logs show `personal-assistant`
+  their agent app and that the app's logs show `icloud-assistant`
   connecting.
 - Never invent reminders or say a list is empty when a call failed.
 

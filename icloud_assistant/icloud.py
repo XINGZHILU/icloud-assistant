@@ -1,10 +1,10 @@
-"""Sign in to iCloud for the Reminders tools, through pyicloud.
+"""Sign in to iCloud for the Reminders and Notes tools, through pyicloud.
 
 The MCP server talks to its host over stdin/stdout, so it can never ask for a 2FA
 code. Sign in once from a terminal instead; pyicloud then keeps a trusted session
 that the server reuses until Apple asks for 2FA again (roughly every two months):
 
-    python -m personal_assistant.apple_reminder.client
+    python -m icloud_assistant.icloud
 
 Run it from the plugin folder, as the same user the agent host runs as.
 """
@@ -22,16 +22,16 @@ from pyicloud.exceptions import (
     PyiCloudFailedLoginException,
 )
 
-from personal_assistant.app import ToolError
-from personal_assistant.config import require
+from icloud_assistant.app import ToolError
+from icloud_assistant.config import require
 
 # pyicloud's default is the temp folder, which Windows cleanup can empty, forcing a
 # new 2FA sign-in. Keep the session in the home folder instead.
 SESSION_DIR = Path.home() / ".pyicloud"
 KEYRING_SERVICE = "pyicloud://icloud-password"  # the entry pyicloud itself reads
 SIGN_IN_COMMAND = (
-    "`personal-assistant-signin` (or `python -m "
-    "personal_assistant.apple_reminder.client` from the plugin folder)"
+    "icloud-assistant-signin (or python -m "
+    "icloud_assistant.icloud from the plugin folder)"
 )
 
 

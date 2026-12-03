@@ -2,13 +2,14 @@
 import pytest
 from mcp import Client
 
-from personal_assistant.server import mcp
+from icloud_assistant.server import mcp
 
 pytestmark = pytest.mark.anyio
 
 EXPECTED_TOOLS = {
-    "get_calendars", "get_events", "add_event", "edit_event", "delete_event", "get_timetable",
+    "get_calendars", "get_events", "add_event", "edit_event", "delete_event",
     "get_reminder_lists", "get_reminders", "add_reminder", "update_reminder", "delete_reminder",
+    "get_note_folders", "get_notes", "read_note", "add_note", "edit_note",
 }
 
 

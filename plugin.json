@@ -1,29 +1,29 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "personal-assistant",
+  "name": "icloud-assistant",
   "version": "0.2.0",
-  "description": "A personal assistant for AI agents. Reads the user's iCloud calendars, Apple Reminders and university lecture timetable, and writes events and reminders to iCloud.",
+  "description": "Reads and writes the user's iCloud — calendar events, reminders and notes — for AI agents.",
   "author": { "name": "Xingzhi Lu" },
   "license": "MIT",
-  "keywords": ["calendar", "reminders", "icloud", "timetable", "productivity"],
+  "keywords": ["calendar", "reminders", "icloud", "notes", "productivity"],
   "extensions": {
     "dev.nanobot": {
-      "displayName": "Personal Assistant",
+      "displayName": "iCloud Assistant",
       "category": "Productivity"
     },
     "com.openai": {
       "interface": {
-        "displayName": "Personal Assistant",
-        "shortDescription": "Your calendars, reminders and lecture timetable",
+        "displayName": "iCloud Assistant",
+        "shortDescription": "Your iCloud calendar, reminders and notes",
         "developerName": "Xingzhi Lu",
         "category": "Productivity"
       }
     },
     "com.claude.code": {
-      "displayName": "Personal Assistant"
+      "displayName": "iCloud Assistant"
     },
     "com.google.antigravity": {
-      "displayName": "Personal Assistant"
+      "displayName": "iCloud Assistant"
     }
   }
 }

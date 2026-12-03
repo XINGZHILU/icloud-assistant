@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import pytest
 from pyicloud.exceptions import PyiCloudAcceptTermsException, PyiCloudFailedLoginException
 
-import personal_assistant.apple_reminder.client as client
-from personal_assistant.app import ToolError
+import icloud_assistant.icloud as client
+from icloud_assistant.app import ToolError
 
 APPLE_ID = "test@example.com"
 RIGHT = "right-password"
@@ -42,7 +42,7 @@ def fake_connect(api, tried):
 # --- login(), used by the server -------------------------------------------------
 
 def test_login_without_a_saved_password_asks_for_the_sign_in_command(env):
-    with pytest.raises(ToolError, match="personal-assistant-signin"):
+    with pytest.raises(ToolError, match="icloud-assistant-signin"):
         client.login()
 
 

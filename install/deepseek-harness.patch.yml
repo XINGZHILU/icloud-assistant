@@ -1,10 +1,15 @@
 # DeepSeek Harness (dsh, developer preview: this format may change).
 #
-# personal-assistant is an MCP server, not a dsh plugin package, so the
-# "Add plugin" dialog can't install it directly. Instead:
+# Recommended: install this repo as a plugin instead (see "DeepSeek Harness
+# notes" in the README). Its bundle installs the MCP client and does all of this.
 #
-# 1. Plugins → Add plugin → enter @deepseek-ai/dsh-mcp-client
-#    (registry: Official npm registry) → Install.
+# Manual alternative, only if @deepseek-ai/dsh-mcp-client is already installed
+# by another bundle. ("Add plugin" can't install it on its own: it declares
+# no bundle.)
+#
+# 1. Install the server once: uv tool install <this repo or folder>
+#    Use the command below, or the full path to personal-assistant-mcp if
+#    DeepSeek Harness can't find uvx.
 # 2. Append the entry below to your profile's patch file:
 #      desktop app: ~/.dsh/profiles/desktop/cordis.patch.yml
 #      web UI:      ~/.dsh/profiles/web/cordis.patch.yml

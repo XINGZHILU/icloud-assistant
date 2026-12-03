@@ -1,0 +1,14 @@
+{
+  "name": "personal-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DeepSeek Harness bundle for the personal-assistant MCP server: inserts @deepseek-ai/dsh-mcp-client configured to start it.",
+  "license": "MIT",
+  "files": ["package.json", "dsh/cordis.patch.yml"],
+  "dsh": {
+    "bundle": { "patch": "./dsh/cordis.patch.yml" }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-mcp-client": "0.2.3-alpha.2"
+  }
+}

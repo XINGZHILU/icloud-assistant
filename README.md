@@ -70,7 +70,7 @@ Replace `YOUR-GITHUB-USER` with the GitHub account the repo lives under. Ready-m
 | **Codex / ChatGPT desktop** | Plugin: `codex plugin marketplace add YOUR-GITHUB-USER/personal-assistant`, or the config in [`install/codex-config.toml`](install/codex-config.toml) |
 | **OpenClaw** | [`install/openclaw.json5`](install/openclaw.json5) |
 | **Hermes Agent** | [`install/hermes-config.yaml`](install/hermes-config.yaml) |
-| **DeepSeek Harness** | [`install/deepseek-harness.patch.yml`](install/deepseek-harness.patch.yml) |
+| **DeepSeek Harness** | Plugin: see [DeepSeek Harness notes](#deepseek-harness-notes) |
 | **Claude Desktop, Cursor, Windsurf, Cline, Gemini CLI** | [`install/mcp-servers.json`](install/mcp-servers.json) |
 | **VS Code (Copilot agent mode)** | [`install/vscode-mcp.json`](install/vscode-mcp.json) as `.vscode/mcp.json` |
 
@@ -91,6 +91,21 @@ uvx --from git+https://github.com/YOUR-GITHUB-USER/personal-assistant personal-a
 ```
 
 The first start takes a little longer while `uv` downloads the dependencies.
+
+### DeepSeek Harness notes
+
+DeepSeek Harness only installs packages that declare a bundle, so this repo includes one: [`package.json`](package.json) and [`dsh/cordis.patch.yml`](dsh/cordis.patch.yml). The bundle installs DeepSeek Harness's MCP client, `@deepseek-ai/dsh-mcp-client`, and configures it to start the server.
+
+1. Install the server as a command. Use the folder path, or your repo's address:
+   ```bash
+   uv tool install "/path/to/personal-assistant"
+   ```
+   This puts `personal-assistant-mcp` in `~/.local/bin` (Windows: `%USERPROFILE%\.local\bin`), which is where the bundle looks for it. After pulling changes, run the same command with `--force` to update it.
+2. Put your credentials in `~/.personal-assistant/credentials.env`. The installed command can't see a `.env` in the plugin folder.
+3. In DeepSeek Harness, go to **Plugins → Add plugin**, enter the full path to this folder, such as `/Users/you/.../personal-assistant` (not `~/Users/...`), and click **Install**. A public GitHub repo address works too. A private repo needs DeepSeek Harness to be able to sign in to GitHub.
+4. Tools appear as `mcp__personal-assistant__get_events` and so on.
+
+The MCP client version in `package.json` is pinned to match DeepSeek Harness `0.2.3-alpha.2`. After updating DeepSeek Harness, change it to the same version. To configure the client by hand instead, see [`install/deepseek-harness.patch.yml`](install/deepseek-harness.patch.yml).
 
 ### nanobot notes
 
@@ -135,7 +150,7 @@ Or install it as a command with `uv tool install .` and run `personal-assistant-
 3. Read credentials with `personal_assistant.config.require("NAME")`. It raises an error the agent can pass on if the value is missing. Connect lazily, on the first tool call, so a missing credential for one feature doesn't stop the others.
 4. Add new dependencies to `pyproject.toml` **and** to the `--with` lists in `mcp.json` and `.mcp.json`.
 5. Add a skill in `skills/<name>/SKILL.md` if the feature needs instructions on when and how to use it.
-6. Bump `version` in `pyproject.toml`, `plugin.json`, `.claude-plugin/plugin.json` and `personal_assistant/__init__.py`.
+6. Bump `version` in `pyproject.toml`, `plugin.json`, `.claude-plugin/plugin.json`, `package.json` and `personal_assistant/__init__.py`.
 
 ## Project layout
 
@@ -151,6 +166,7 @@ personal-assistant/
 ├── plugin.json, mcp.json         nanobot and Codex (Agent Plugins format)
 ├── .claude-plugin/, .mcp.json    Claude Code plugin and marketplace
 ├── .agents/plugins/              Codex marketplace
+├── package.json, dsh/            DeepSeek Harness bundle
 ├── install/                      Config files for every other framework
 └── pyproject.toml                Makes the server installable with uvx
 ```

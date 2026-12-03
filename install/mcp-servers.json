@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "personal-assistant": {
+      "command": "uvx",
+      "args": [
+        "--from", "git+https://github.com/YOUR-GITHUB-USER/personal-assistant",
+        "personal-assistant-mcp"
+      ]
+    }
+  }
+}

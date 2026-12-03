@@ -1,0 +1,12 @@
+{
+  "name": "personal-assistant",
+  "description": "The personal-assistant plugin for AI agents.",
+  "owner": { "name": "Xingzhi Lu" },
+  "plugins": [
+    {
+      "name": "personal-assistant",
+      "source": "./",
+      "description": "Reads the user's iCloud calendars and lecture timetable, and adds events to their iCloud calendars."
+    }
+  ]
+}

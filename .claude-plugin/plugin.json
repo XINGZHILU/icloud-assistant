@@ -1,0 +1,8 @@
+{
+  "name": "personal-assistant",
+  "version": "0.1.0",
+  "description": "A personal assistant for AI agents. Reads the user's iCloud calendars and university lecture timetable, and adds events to their iCloud calendars.",
+  "author": { "name": "Xingzhi Lu" },
+  "license": "MIT",
+  "keywords": ["calendar", "icloud", "timetable", "productivity"]
+}

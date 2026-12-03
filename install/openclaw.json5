@@ -1,0 +1,17 @@
+// OpenClaw. Merge into ~/.openclaw/openclaw.json, or add it from the CLI:
+//   openclaw mcp set personal-assistant '{"command":"uvx","args":["--from","git+https://github.com/YOUR-GITHUB-USER/personal-assistant","personal-assistant-mcp"]}'
+// Then check it with: openclaw mcp doctor personal-assistant --probe
+// Skill: copy skills/calendar-access to ~/.openclaw/skills/calendar-access.
+{
+  mcp: {
+    servers: {
+      "personal-assistant": {
+        command: "uvx",
+        args: [
+          "--from", "git+https://github.com/YOUR-GITHUB-USER/personal-assistant",
+          "personal-assistant-mcp",
+        ],
+      },
+    },
+  },
+}

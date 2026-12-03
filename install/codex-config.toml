@@ -1,0 +1,10 @@
+# Codex (CLI, IDE extension and the ChatGPT desktop app) without the plugin.
+# Append to ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
+# Then copy skills/calendar-access to ~/.agents/skills/calendar-access.
+
+[mcp_servers.personal-assistant]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/YOUR-GITHUB-USER/personal-assistant",
+  "personal-assistant-mcp",
+]

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "personal-assistant": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run", "--no-project",
+        "--with", "mcp>=1.26,<3",
+        "--with", "caldav>=3,<4",
+        "--with", "icalendar>=6",
+        "--with", "recurring-ical-events>=3",
+        "--with", "requests",
+        "--with", "python-dotenv",
+        "${PLUGIN_ROOT}/server.py"
+      ]
+    }
+  }
+}

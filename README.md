@@ -6,14 +6,15 @@ It currently covers your calendar:
 
 | Tool | What it does |
 |---|---|
-| `get_calendars` | Lists the names of your iCloud calendars. |
+| `get_calendars` | Lists the IDs and names of your iCloud calendars. |
 | `get_events` | Reads events from one iCloud calendar between two times. Repeating events are expanded into individual occurrences. |
-| `add_event` | Creates a one-off event (title, start, end, location, notes) in one iCloud calendar. |
+| `add_event` | Creates an event (title, start, end, location, notes, optional repetition) in one iCloud calendar. |
+| `edit_event` | Changes an existing event's details, by calendar ID and event ID. |
 | `get_timetable` | Reads your lecture timetable between two times from its `.ical` subscription feed. |
 
 All times are ISO 8601 date-times, such as `2026-12-01T09:00:00+00:00`.
 
-**Limitations:** subscribed calendars aren't available through iCloud's CalDAV, which is why the timetable has its own tool. Calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't edit or delete events, create repeating events, or invite people.
+**Limitations:** subscribed calendars aren't available through iCloud's CalDAV, which is why the timetable has its own tool. Calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't delete events, invite people or set alerts, and can't edit a single occurrence of a repeating event.
 
 ## 1. Requirements
 
@@ -122,7 +123,7 @@ Ask your agent "what's on my calendar this week?", or invoke the skill directly.
 
 - **`ICLOUD_USER is not set`** (or similar): `credentials.env` is missing, misnamed or in the wrong folder. The message lists every file the server looked in.
 - **Authentication errors from iCloud**: use an app-specific password. Your Apple ID password won't work.
-- **`Calendar '…' not found`**: names must match `get_calendars` exactly, including case.
+- **`Calendar '…' not found`**: the calendar ID must match an `id` from `get_calendars` exactly.
 - **The server doesn't start**: run the `uvx` command above in a terminal. If it sits there with no output, the server works: press Ctrl+C. Otherwise it prints the error.
 - **`uv` not found**: restart your agent app after installing `uv`, so it picks up the new `PATH`.
 

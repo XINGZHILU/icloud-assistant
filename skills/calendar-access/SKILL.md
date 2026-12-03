@@ -10,9 +10,10 @@ such as the server or plugin name; use whichever names your tool list shows.
 
 | Tool | Use it to |
 |---|---|
-| `get_calendars` | List the exact names of the user's iCloud calendars. |
+| `get_calendars` | List the IDs and names of the user's iCloud calendars. |
 | `get_events` | Read events from one iCloud calendar between `start` and `end`. |
-| `add_event` | Add a one-off event to one iCloud calendar. |
+| `add_event` | Add a one-off or repeating event to one iCloud calendar. |
+| `edit_event` | Change an existing event's details by its ID. |
 | `get_timetable` | Read the user's lecture timetable between `start` and `end`. |
 
 The user's schedule comes from **two separate sources**:
@@ -47,9 +48,9 @@ account, aren't available. If the user asks about one, say so.
 ## Reading the schedule
 
 1. **Pick the period** from the user's request, as described under Times.
-2. **Get the calendar names** with `get_calendars`, unless you already have
-   them from earlier in the conversation.
-3. **Read each source.** Call `get_events` once per calendar name. If the
+2. **Get the calendar IDs** with `get_calendars`, unless you already have
+   them from earlier in the conversation. Tools take the `id`, not the name.
+3. **Read each source.** Call `get_events` once per calendar ID. If the
    request could involve lectures (a day, a week, "am I free"), also call
    `get_timetable` for the same period. If the user names one calendar, only
    read that one.
@@ -68,7 +69,8 @@ between events.
    description the user didn't give.
 2. **Choose the calendar.** Use the one the user named. Otherwise pick the
    obvious one from `get_calendars` (for example Academic for a supervision),
-   or ask in one short question if it isn't obvious.
+   or ask in one short question if it isn't obvious. Pass its `id` as
+   `calendar_id`.
 3. **Ask only when needed.** If the date, time or length is unclear, ask
    before calling. Don't guess an end time unless the user gave a duration or
    the kind of event makes it obvious, and if you assume one, say so.
@@ -79,14 +81,30 @@ between events.
 devices. Never add an event the user didn't ask for, and don't call it again
 to "retry" after a success.
 
-`add_event` can't create repeating events, invite people, set alerts, edit or
-delete events, or write to the timetable. If the user asks for one of these,
-tell them it isn't supported and that they can do it in the Calendar app.
+For a repeating event, pass `recurrence` as an iCalendar RRULE value, such as
+`FREQ=WEEKLY;BYDAY=MO,WE` or `FREQ=DAILY;COUNT=10`. Add `UNTIL` to stop
+repeating on a date: `FREQ=WEEKLY;UNTIL=20261231T235959Z`.
+
+`add_event` can't invite people, set alerts or write to the timetable. If the
+user asks for one of these, tell them it isn't supported and that they can do
+it in the Calendar app.
+
+## Editing an event
+
+1. **Find the event's ID** with `get_events`: the `id` field on the event.
+   For a repeating event, every occurrence shows the same ID — it refers to
+   the whole series.
+2. **Call `edit_event` once** with the calendar ID, the event ID and only the
+   fields to change. Anything left as null keeps its current value; an empty
+   string clears `location`, `description` or `recurrence`.
+3. Changes apply to the whole event or series — it can't edit one occurrence
+   of a repeating event alone, and it can't delete events.
 
 ## If a tool fails or isn't available
 
 - **`Calendar '…' not found`**: call `get_calendars` and retry with the exact
-  name, matching case. If nothing matches, show the user the available names.
+  `id` value from the list. If nothing matches, show the user the available
+  calendars.
 - **`… is not set`**: a credential is missing. Pass the message on: it names
   the file to add it to, usually `~/.personal-assistant/credentials.env`.
 - **Anything else**, or the tools aren't in your tool list: tell the user that
@@ -108,6 +126,7 @@ User: when's my next Discrete Maths lecture?
 lecture, with its time and location.
 
 User: add a supervision on Thursday at 4pm for an hour in Academic
-→ `add_event` with `calendar_name` `Academic`, `summary` `Supervision`,
-`start` Thursday `16:00`, `end` Thursday `17:00`, with the user's UTC offset,
-and an empty `location` and `description` → confirm what was created.
+→ `get_calendars` for Academic's `id` → `add_event` with that `calendar_id`,
+`summary` `Supervision`, `start` Thursday `16:00`, `end` Thursday `17:00`,
+with the user's UTC offset, and an empty `location` and `description` →
+confirm what was created.

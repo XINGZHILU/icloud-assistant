@@ -3,26 +3,33 @@ from datetime import date
 from caldav.calendarobjectresource import CalendarObjectResource
 
 
-def get_description_string(
+def get_event_fields(
         summary: str | None,
-        start: str | date,
-        end: str | date | None,
+        start: date | None,
+        end: date | None,
         location: str | None,
-        description: str | None
-) -> str:
-    return f'Summary: {summary}\nStart time: {start}\nEnd time: {end}\nLocation: {location}\nDetails: {description}'
+        description: str | None,
+        event_id: str | None = None,
+) -> dict:
+    """The fields describing one event, in the shape the tools return."""
+    fields = {
+        "summary": str(summary or ""),
+        "start": start.isoformat() if start else None,
+        "end": end.isoformat() if end else None,
+        "location": str(location or ""),
+        "description": str(description or ""),
+    }
+    if event_id:
+        fields["id"] = str(event_id)
+    return fields
 
-def get_event_description(event: CalendarObjectResource) -> str:
+def get_event_dict(event: CalendarObjectResource) -> dict:
     comp = event.get_icalendar_component()
-    summary = str(comp.get("SUMMARY", ""))
-    start = comp.start.isoformat()
-    end = comp.end.isoformat() if comp.end else "None"
-    location = str(comp.get("LOCATION", ""))
-    description = str(comp.get("DESCRIPTION", ""))
-    return get_description_string(
-        summary,
-        start,
-        end,
-        location,
-        description
+    return get_event_fields(
+        comp.get("SUMMARY"),
+        comp.start,
+        comp.end,
+        comp.get("LOCATION"),
+        comp.get("DESCRIPTION"),
+        event_id=event.id or comp.get("UID"),
     )

@@ -1,4 +1,4 @@
-# personal-assistant
+# Personal Assistant
 
 A personal assistant for AI agents: an MCP server, plus a skill that tells the agent how to use it. It works with nanobot, Claude Code, Codex, OpenClaw, Hermes Agent, DeepSeek Harness, Claude Desktop, Cursor, VS Code and other MCP clients, on macOS, Windows and Linux.
 

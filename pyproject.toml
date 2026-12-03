@@ -1,7 +1,7 @@
 [project]
 name = "personal-assistant"
 version = "0.1.0"
-description = "An MCP server and agent plugin that gives AI agents access to the user's iCloud calendars and lecture timetable."
+description = "Personal Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars and lecture timetable."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Xingzhi Lu" }]

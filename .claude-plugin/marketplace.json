@@ -1,7 +1,9 @@
 {
   "name": "personal-assistant",
-  "description": "The personal-assistant plugin for AI agents.",
-  "owner": { "name": "Xingzhi Lu" },
+  "description": "The Personal Assistant plugin for AI agents.",
+  "owner": {
+    "name": "Xingzhi Lu"
+  },
   "plugins": [
     {
       "name": "personal-assistant",

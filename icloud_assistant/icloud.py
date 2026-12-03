@@ -122,9 +122,7 @@ def sign_in() -> None:
     except KeyringError:
         saved = "No system keychain found: set ICLOUD_PASSWORD in the credentials file."
 
-    lists = [lst.title for lst in api.reminders.lists() if not lst.deleted and not lst.is_group]
     print(f"Signed in. Session saved in {SESSION_DIR}. {saved}")
-    print(f"Reminder lists: {', '.join(lists) or '(none)'}")
 
 
 def main() -> None:

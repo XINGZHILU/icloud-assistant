@@ -12,9 +12,9 @@ from mcp import Client
 from pyicloud.services.reminders.models import Reminder, RemindersList
 
 import icloud_assistant.icloud as reminder_client
-import icloud_assistant.apple_reminder.reminder_lists as reminder_lists
-import icloud_assistant.apple_reminder.tools as reminder_tools
-import icloud_assistant.icloud_calendar.client as calendar_client
+import icloud_assistant.reminders.reminder_lists as reminder_lists
+import icloud_assistant.reminders.tools as reminder_tools
+import icloud_assistant.calendar.client as calendar_client
 from icloud_assistant.server import mcp
 
 

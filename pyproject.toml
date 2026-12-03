@@ -1,7 +1,7 @@
 [project]
 name = "icloud-assistant"
 version = "0.2.0"
-description = "iCloud Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars, reminders and notes."
+description = "iCloud Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars, reminders, notes and contacts."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Xingzhi Lu" }]

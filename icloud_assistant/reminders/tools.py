@@ -9,8 +9,8 @@ from tzlocal import get_localzone_name
 
 from icloud_assistant.app import mcp
 from icloud_assistant.icloud import login
-from icloud_assistant.apple_reminder.reminder_lists import RemindersListDict, find_list_by_id
-from icloud_assistant.apple_reminder.reminders import ReminderDict, reminder_to_dict
+from icloud_assistant.reminders.reminder_lists import RemindersListDict, find_list_by_id
+from icloud_assistant.reminders.reminders import ReminderDict, reminder_to_dict
 
 ListId = Annotated[str, Field(
     description=(

@@ -2,7 +2,7 @@
 
 Your iCloud, for AI agents: an MCP server, plus skills that tell the agent how to use it. It works with nanobot, Claude Code, Codex, OpenClaw, Hermes Agent, DeepSeek Harness, Claude Desktop, Cursor, VS Code and other MCP clients, on macOS, Windows and Linux.
 
-It currently covers your iCloud calendars, Apple Reminders and Apple Notes:
+It currently covers your iCloud calendars, Apple Reminders, Apple Notes and Contacts:
 
 | Tool | What it does |
 |---|---|
@@ -21,10 +21,14 @@ It currently covers your iCloud calendars, Apple Reminders and Apple Notes:
 | `read_note` | Reads a note's full text, by note ID. |
 | `add_note` | Creates a note (title, plain-text body) in one folder. |
 | `edit_note` | Replaces a note's title and/or body text, by note ID. |
+| `move_note` | Moves a note to another folder, by note ID and folder ID. |
+| `delete_note` | Moves a note to Recently Deleted, by note ID. |
+| `get_contacts` | Lists or searches your iCloud contacts. |
+| `get_personal_info` | Reads your own 'me' contact card. |
 
 All times are ISO 8601 date-times, such as `2026-12-01T09:00:00+00:00`.
 
-**Limitations:** only iCloud calendars are listed — subscribed calendars and calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't invite people or set alerts, and can't edit or delete a single occurrence of a repeating event — changes apply to the whole series. For reminders, it can't move one to another list or set repeating reminders, location alerts or attachments; deleting a reminder is a soft delete you can undo in the Reminders app's Recently Deleted. For notes, it can't create or read attachments, checklists, tables or tags, can't read locked notes, and can't delete notes or edit a note that has attachments — editing replaces the whole note body and flattens it to plain text.
+**Limitations:** only iCloud calendars are listed — subscribed calendars and calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't invite people or set alerts, and can't edit or delete a single occurrence of a repeating event — changes apply to the whole series. For reminders, it can't move one to another list or set repeating reminders, location alerts or attachments; deleting a reminder is a soft delete you can undo in the Reminders app's Recently Deleted. For notes, it can't create or read attachments, checklists, tables or tags, can't read locked notes, can't permanently delete (deleting moves a note to Recently Deleted, where the user can restore it), and can't edit a note that has attachments — editing replaces the whole note body and flattens it to plain text. Contacts are read-only — they can't be created, changed or deleted.
 
 ## 1. Requirements
 
@@ -91,7 +95,7 @@ Ready-made config files for each framework are in [`install/`](install/).
 | **VS Code (Copilot agent mode)** | [`install/vscode-mcp.json`](install/vscode-mcp.json) as `.vscode/mcp.json` |
 | **opencode** | [`install/opencode.json`](install/opencode.json) merged into `~/.config/opencode/opencode.json` |
 
-**Plugins** (nanobot, Claude Code, Codex) bring the server and the skills together. **Everywhere else**, add the server with the config file, then copy [`skills/calendar-access`](skills/calendar-access), [`skills/apple-reminders`](skills/apple-reminders) and [`skills/apple-notes`](skills/apple-notes) into that app's skills folder:
+**Plugins** (nanobot, Claude Code, Codex) bring the server and the skills together. **Everywhere else**, add the server with the config file, then copy [`skills/calendar-access`](skills/calendar-access), [`skills/apple-reminders`](skills/apple-reminders), [`skills/apple-notes`](skills/apple-notes) and [`skills/apple-contacts`](skills/apple-contacts) into that app's skills folder:
 
 | App | Skills folder |
 |---|---|
@@ -121,7 +125,7 @@ DeepSeek Harness only installs packages that declare a bundle, so this repo incl
    This puts `icloud-assistant-mcp` in `~/.local/bin` (Windows: `%USERPROFILE%\.local\bin`), which is where the bundle looks for it. After pulling changes, run the same command with `--force` to update it.
 2. Put your credentials in `~/.icloud-assistant/credentials.env`. The installed command can't see a `.env` in the plugin folder.
 3. In DeepSeek Harness, go to **Plugins → Add plugin**, enter the full path to this folder, such as `/Users/you/.../icloud-assistant` (not `~/Users/...`), and click **Install**. A public GitHub repo address works too. A private repo needs DeepSeek Harness to be able to sign in to GitHub.
-4. Tools appear as `mcp__icloud-assistant__get_events` and so on. The skills are registered automatically by the plugin (`dsh/skills.mjs`); invoking them is `/calendar-access`, `/apple-reminders` or `/apple-notes` — no copying into `~/.dsh/skills` is needed.
+4. Tools appear as `mcp__icloud-assistant__get_events` and so on. The skills are registered automatically by the plugin (`dsh/skills.mjs`); invoking them is `/calendar-access`, `/apple-reminders`, `/apple-notes` or `/apple-contacts` — no copying into `~/.dsh/skills` is needed.
 
 The MCP client version in `package.json` is pinned to match DeepSeek Harness `0.2.3-alpha.2`. After updating DeepSeek Harness, change it to the same version. To configure the client by hand instead, see [`install/deepseek-harness.patch.yml`](install/deepseek-harness.patch.yml).
 
@@ -181,12 +185,14 @@ icloud-assistant/
 │   ├── server.py                 Loads every feature and runs the server
 │   ├── config.py                 Loads credentials with python-dotenv
 │   ├── icloud.py                 Shared iCloud sign-in for the pyicloud features
-│   ├── icloud_calendar/          Calendar feature: tools, Apple event formatting
-│   ├── apple_reminder/           Reminders feature: tools, pyicloud sign-in, formatting
-│   └── apple_notes/              Notes feature: tools, folders and formatting
+│   ├── calendar/                 Calendar feature: tools, Apple event formatting
+│   ├── reminders/                Reminders feature: tools, pyicloud sign-in, formatting
+│   ├── notes/                    Notes feature: tools, folders and formatting
+│   └── contacts/                 Contacts feature (work in progress)
 ├── skills/calendar-access/       When and how the agent should use the calendar tools
 ├── skills/apple-reminders/       When and how the agent should use the reminder tools
 ├── skills/apple-notes/           When and how the agent should use the note tools
+├── skills/apple-contacts/        When and how the agent should use the contact tools
 ├── plugin.json, mcp.json         nanobot and Codex (Agent Plugins format)
 ├── .claude-plugin/, .mcp.json    Claude Code plugin and marketplace
 ├── .agents/plugins/              Codex marketplace

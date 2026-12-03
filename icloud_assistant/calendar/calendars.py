@@ -1,6 +1,6 @@
 """Calendar lookup by ID against the iCloud Calendar service."""
 
-from icloud_assistant.icloud_calendar.client import get_calendar_service
+from icloud_assistant.calendar.client import get_calendar_service
 
 
 def get_calendar_list() -> list[dict]:

@@ -9,9 +9,9 @@ from pyicloud.services.calendar import EventObject
 from tzlocal import get_localzone_name
 
 from icloud_assistant.app import mcp, ToolError
-from icloud_assistant.icloud_calendar.calendars import get_calendar_list, find_calendar
-from icloud_assistant.icloud_calendar.client import get_calendar_service, post_event
-from icloud_assistant.icloud_calendar.events import (
+from icloud_assistant.calendar.calendars import get_calendar_list, find_calendar
+from icloud_assistant.calendar.client import get_calendar_service, post_event
+from icloud_assistant.calendar.events import (
     EventDict,
     apply_changes,
     event_to_dict,

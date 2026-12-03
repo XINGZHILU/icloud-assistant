@@ -1,6 +1,6 @@
 ---
 name: apple-notes
-description: Use when you need to access the user's Apple Notes, to read a note's content, list the notes in a folder, or create or edit a note. Calls the icloud-assistant MCP server, which reads and writes the user's iCloud notes.
+description: Use when you need to access the user's Apple Notes, to read a note's content, list the notes in a folder, create or edit a note, move it to another folder, or delete it. Calls the icloud-assistant MCP server, which reads and writes the user's iCloud notes.
 ---
 # Access the user's notes with the `icloud-assistant` tools
 
@@ -16,6 +16,8 @@ list shows.
 | `read_note` | Read a note's full text by its ID. |
 | `add_note` | Create a note in one folder. |
 | `edit_note` | Replace a note's title and/or body text by its ID. |
+| `move_note` | Move a note to another folder, or restore it from Recently Deleted. |
+| `delete_note` | Move a note to Recently Deleted by its ID. |
 
 ## When to use it
 
@@ -70,6 +72,23 @@ list shows.
    that contains anything but plain text. Locked and deleted notes can't
    be edited either.
 
+## Moving a note
+
+1. **Find the note's ID** with `get_notes`, and the destination folder's
+   `id` with `get_note_folders`.
+2. **Call `move_note` once** with both IDs. Passing a note that's in
+   Recently Deleted restores it into the folder instead. You can't move a
+   note *to* Recently Deleted — use `delete_note`.
+
+## Deleting a note
+
+1. **Confirm with the user which note to delete.** Deleting is a soft
+   delete: the note moves to Recently Deleted, where the user can restore
+   it for a limited time (about 30 days).
+2. **Call `delete_note` once** with the note's `id`. It can't permanently
+   delete a note — for that, the user empties Recently Deleted in the
+   Notes app.
+
 ## If a tool fails or isn't available
 
 - **`Folder '…' not found`**: call `get_note_folders` and retry with the
@@ -79,7 +98,10 @@ list shows.
 - **`This note cannot be edited`**: the note has attachments or other
   content only the Notes app can change — tell the user to edit it there.
 - **`The note changed since it was read`**: call `read_note` again and
-  retry the edit.
+  retry the edit, move or delete.
+- **`This note cannot be moved` / `cannot be deleted`**: the note is
+  shared, locked or has content only the Notes app can change — tell the
+  user to do it there.
 - **A sign-in or two-factor error**: the note tools can't ask for a
   password or 2FA code themselves. Pass the message on: the user needs to
   run `icloud-assistant-signin` (or `python -m
@@ -107,3 +129,11 @@ title and the details as `text` → confirm what was created.
 User: add "check the gutters" to my house tasks note
 → `get_notes` to find it → `read_note` → `edit_note` with the note's `id`
 and `text` = current text plus the new line → confirm the edit.
+
+User: move my shopping note to the Personal folder
+→ `get_notes` to find the note's `id` → `get_note_folders` for the
+Personal folder's `id` → `move_note` with both → confirm the move.
+
+User: delete the old wifi password note
+→ `get_notes` to find it, confirm it's the right one with the user →
+`delete_note` with its `id` → tell the user it's in Recently Deleted.

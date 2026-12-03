@@ -12,8 +12,13 @@ from pyicloud.services.notes.exceptions import (
 
 from icloud_assistant.app import mcp
 from icloud_assistant.icloud import login
-from icloud_assistant.apple_notes.folders import FolderDict, find_folder_by_id, folder_to_dict
-from icloud_assistant.apple_notes.notes import NoteDict, NoteSummaryDict, note_to_dict, summary_to_dict
+from icloud_assistant.notes.folders import (
+    TRASH_FOLDER_ID,
+    FolderDict,
+    find_folder_by_id,
+    folder_to_dict,
+)
+from icloud_assistant.notes.notes import NoteDict, NoteSummaryDict, note_to_dict, summary_to_dict
 
 FolderId = Annotated[str, Field(
     description=(
@@ -152,6 +157,73 @@ def edit_note(
     except ValueError as error:
         raise ToolError(f"Could not edit the note: {error}")
     return note_to_dict(_get_note(note_id))
+
+
+@mcp.tool()
+def move_note(note_id: NoteId, folder_id: FolderId) -> NoteDict:
+    """Move a note to another of the user's iCloud Notes folders.
+
+    Get folder_id from get_note_folders — not Recently Deleted (use delete_note
+    for that). A note in Recently Deleted is restored into the given folder.
+    Shared, locked or attachment-bearing notes may not be movable. Returns the
+    moved note's details. Fails if the note or folder id doesn't exist.
+    """
+    notes = login().notes
+    folder = find_folder_by_id(notes, folder_id)
+    if folder.id == TRASH_FOLDER_ID:
+        raise ToolError("To delete a note, use delete_note instead.")
+    note = _get_note(note_id)
+    if note.record_change_tag is None:
+        raise ToolError("This note cannot be moved (no revision found).")
+    try:
+        if note.folder_id == TRASH_FOLDER_ID:
+            notes.restore_note(
+                note_id, folder_id=folder.id,
+                expected_change_tag=note.record_change_tag,
+            )
+        else:
+            notes.move_note(
+                note_id, folder_id=folder.id,
+                expected_change_tag=note.record_change_tag,
+            )
+    except NoteRevisionConflict:
+        raise ToolError(
+            "The note changed since it was read. Call read_note again and retry the move."
+        )
+    except NotesError as error:
+        raise ToolError(f"This note cannot be moved: {error}")
+    return note_to_dict(_get_note(note_id))
+
+
+@mcp.tool()
+def delete_note(note_id: NoteId) -> NoteDict:
+    """Move a note to Recently Deleted, like swiping delete in the Notes app.
+
+    This is a soft delete: the note stays in Recently Deleted, where the user
+    can restore it for a limited time (about 30 days). It cannot permanently
+    delete. Always confirm with the user which note to delete before calling
+    this. Shared, locked or attachment-bearing notes may not be deletable.
+    Returns the deleted note's details. Fails if no note has that id.
+    """
+    notes = login().notes
+    note = _get_note(note_id)
+    if note.folder_id == TRASH_FOLDER_ID:
+        raise ToolError("The note is already in Recently Deleted.")
+    if note.record_change_tag is None:
+        raise ToolError("This note cannot be deleted (no revision found).")
+    deleted = note_to_dict(note)
+    try:
+        notes.trash_note(note_id, expected_change_tag=note.record_change_tag)
+    except NoteRevisionConflict:
+        raise ToolError(
+            "The note changed since it was read. Call read_note again and retry the delete."
+        )
+    except NotesError as error:
+        raise ToolError(f"This note cannot be deleted: {error}")
+    try:
+        return note_to_dict(_get_note(note_id))
+    except ToolError:
+        return deleted
 
 
 def _get_note(note_id: str):

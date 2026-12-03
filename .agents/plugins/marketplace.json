@@ -1,6 +1,8 @@
 {
   "name": "personal-assistant",
-  "interface": { "displayName": "Personal Assistant" },
+  "interface": {
+    "displayName": "Personal Assistant"
+  },
   "plugins": [
     {
       "name": "personal-assistant",
@@ -8,7 +10,10 @@
         "source": "url",
         "url": "https://github.com/XINGZHILU/personal-assistant.git"
       },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Productivity"
     }
   ]

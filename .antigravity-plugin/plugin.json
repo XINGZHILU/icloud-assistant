@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "personal-assistant",
+  "displayName": "Personal Assistant",
+  "version": "0.2.0",
+  "description": "A personal assistant for AI agents. Reads the user's iCloud calendars, Apple Reminders and university lecture timetable, and writes events and reminders to iCloud.",
+  "suggestedPrompts": [
+    "What's on my calendar this week?",
+    "What's on my to-do list?",
+    "Remind me to buy milk on Friday"
+  ],
+  "author": { "name": "Xingzhi Lu" },
+  "license": "MIT",
+  "keywords": ["calendar", "reminders", "icloud", "timetable", "productivity"]
+}

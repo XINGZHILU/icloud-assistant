@@ -8,7 +8,7 @@
     {
       "name": "personal-assistant",
       "source": "./",
-      "description": "Reads the user's iCloud calendars and lecture timetable, and adds events to their iCloud calendars."
+      "description": "Reads the user's iCloud calendars, Apple Reminders and lecture timetable, and writes events and reminders to iCloud."
     }
   ]
 }

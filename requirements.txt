@@ -8,3 +8,5 @@ python-dotenv
 pyicloud>=2026.11
 keyring
 tzlocal
+
+pytest

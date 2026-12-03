@@ -1,0 +1,5 @@
+caldav
+mcp>=2
+requests
+recurring_ical_events
+python-dotenv

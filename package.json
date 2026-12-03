@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal Assistant for DeepSeek Harness: installs @deepseek-ai/dsh-mcp-client and configures it to start the personal-assistant MCP server.",
   "license": "MIT",
-  "files": ["package.json", "dsh/cordis.patch.yml"],
+  "files": ["package.json", "dsh", "skills"],
   "dsh": {
     "bundle": { "patch": "./dsh/cordis.patch.yml" }
   },

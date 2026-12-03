@@ -13,3 +13,8 @@
         serverName: personal-assistant
         transport: stdio
         command: !!js '(process.env.USERPROFILE || process.env.HOME) + "/.local/bin/personal-assistant-mcp" + (process.platform === "win32" ? ".exe" : "")'
+
+    # Registers the bundled skills/*/SKILL.md with the skill registry, so the
+    # skills work without copying them into ~/.dsh/skills by hand.
+    - id: personal-assistant-skills
+      name: 'personal-assistant/dsh/skills.mjs'

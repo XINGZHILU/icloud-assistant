@@ -104,7 +104,7 @@ DeepSeek Harness only installs packages that declare a bundle, so this repo incl
    This puts `personal-assistant-mcp` in `~/.local/bin` (Windows: `%USERPROFILE%\.local\bin`), which is where the bundle looks for it. After pulling changes, run the same command with `--force` to update it.
 2. Put your credentials in `~/.personal-assistant/credentials.env`. The installed command can't see a `.env` in the plugin folder.
 3. In DeepSeek Harness, go to **Plugins → Add plugin**, enter the full path to this folder, such as `/Users/you/.../personal-assistant` (not `~/Users/...`), and click **Install**. A public GitHub repo address works too. A private repo needs DeepSeek Harness to be able to sign in to GitHub.
-4. Tools appear as `mcp__personal-assistant__get_events` and so on.
+4. Tools appear as `mcp__personal-assistant__get_events` and so on. The `calendar-access` skill is registered automatically by the plugin (`dsh/skills.mjs`); invoking it is `/calendar-access` — no copying into `~/.dsh/skills` is needed.
 
 The MCP client version in `package.json` is pinned to match DeepSeek Harness `0.2.3-alpha.2`. After updating DeepSeek Harness, change it to the same version. To configure the client by hand instead, see [`install/deepseek-harness.patch.yml`](install/deepseek-harness.patch.yml).
 

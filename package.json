@@ -1,6 +1,6 @@
 {
   "name": "personal-assistant",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Personal Assistant for DeepSeek Harness: installs @deepseek-ai/dsh-mcp-client and configures it to start the personal-assistant MCP server.",
   "license": "MIT",

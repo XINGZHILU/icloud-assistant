@@ -1,6 +1,6 @@
 ---
 name: calendar-access
-description: Use when you need to access the user's calendar, either to read what's on it (events, lectures, free time, what's next, this week's schedule) or to add an event to it. Calls the personal-assistant MCP server, which reads the user's iCloud calendars and university lecture timetable and adds events to iCloud.
+description: Use when you need to access the user's calendar, either to read what's on it (events, lectures, free time, what's next, this week's schedule) or to add, change or delete an event in it. Calls the personal-assistant MCP server, which reads the user's iCloud calendars and university lecture timetable and writes events to iCloud.
 ---
 # Access the user's calendar with the `personal-assistant` tools
 
@@ -14,6 +14,7 @@ such as the server or plugin name; use whichever names your tool list shows.
 | `get_events` | Read events from one iCloud calendar between `start` and `end`. |
 | `add_event` | Add a one-off or repeating event to one iCloud calendar. |
 | `edit_event` | Change an existing event's details by its ID. |
+| `delete_event` | Permanently delete an event by its ID. |
 | `get_timetable` | Read the user's lecture timetable between `start` and `end`. |
 
 The user's schedule comes from **two separate sources**:
@@ -98,7 +99,16 @@ it in the Calendar app.
    fields to change. Anything left as null keeps its current value; an empty
    string clears `location`, `description` or `recurrence`.
 3. Changes apply to the whole event or series — it can't edit one occurrence
-   of a repeating event alone, and it can't delete events.
+   of a repeating event alone.
+
+## Deleting an event
+
+1. **Confirm with the user which event to delete.** `delete_event` is
+   permanent: deleted events cannot be restored.
+2. **Find the event's ID** with `get_events`, then call `delete_event` once
+   with the calendar ID and event ID. For a repeating event, the ID refers to
+   the whole series and every occurrence is deleted — it can't delete one
+   occurrence alone.
 
 ## If a tool fails or isn't available
 

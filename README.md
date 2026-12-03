@@ -2,7 +2,7 @@
 
 A personal assistant for AI agents: an MCP server, plus a skill that tells the agent how to use it. It works with nanobot, Claude Code, Codex, OpenClaw, Hermes Agent, DeepSeek Harness, Claude Desktop, Cursor, VS Code and other MCP clients, on macOS, Windows and Linux.
 
-It currently covers your calendar:
+It currently covers your calendar and reminders:
 
 | Tool | What it does |
 |---|---|
@@ -10,11 +10,17 @@ It currently covers your calendar:
 | `get_events` | Reads events from one iCloud calendar between two times. Repeating events are expanded into individual occurrences. |
 | `add_event` | Creates an event (title, start, end, location, notes, optional repetition) in one iCloud calendar. |
 | `edit_event` | Changes an existing event's details, by calendar ID and event ID. |
+| `delete_event` | Deletes an event from one iCloud calendar, by calendar ID and event ID. |
 | `get_timetable` | Reads your lecture timetable between two times from its `.ical` subscription feed. |
+| `get_reminder_lists` | Lists the IDs, names and reminder counts of your Apple Reminders lists. |
+| `get_reminders` | Reads the reminders in one list, optionally including completed ones. |
+| `add_reminder` | Creates a reminder (title, notes, due date, priority, flag, subtask) in one list. |
+| `update_reminder` | Changes or completes an existing reminder, by reminder ID. |
+| `delete_reminder` | Deletes a reminder and its subtasks, by reminder ID. |
 
 All times are ISO 8601 date-times, such as `2026-12-01T09:00:00+00:00`.
 
-**Limitations:** subscribed calendars aren't available through iCloud's CalDAV, which is why the timetable has its own tool. Calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't delete events, invite people or set alerts, and can't edit a single occurrence of a repeating event.
+**Limitations:** subscribed calendars aren't available through iCloud's CalDAV, which is why the timetable has its own tool. Calendars from other accounts (Outlook, Exchange) aren't available. The assistant can't invite people or set alerts, and can't edit or delete a single occurrence of a repeating event — changes apply to the whole series. For reminders, it can't move one to another list or set repeating reminders, location alerts or attachments; deleting a reminder is a soft delete you can undo in the Reminders app's Recently Deleted.
 
 ## 1. Requirements
 
@@ -34,8 +40,9 @@ TIMETABLE_ICS_URL='https://.../calendar.ical'
 ```
 
 - **`ICLOUD_USER`**: your Apple ID email.
-- **`ICLOUD_APP_PASSWORD`**: an app-specific password, not your Apple ID password. Create one at appleid.apple.com under **Sign-In and Security → App-Specific Passwords**.
+- **`ICLOUD_APP_PASSWORD`**: an app-specific password, not your Apple ID password. Create one at appleid.apple.com under **Sign-In and Security → App-Specific Passwords**. Needed by the calendar tools.
 - **`TIMETABLE_ICS_URL`**: in the Calendar app, right-click the timetable → **Get Info** → **Subscription URL**. A `webcal://` URL is fine.
+- **`ICLOUD_PASSWORD`** (optional): your real Apple ID password, used only by the reminder tools — the sign-in step below is normally enough, since it saves the password in the system keychain. Set this if the computer has no keychain.
 
 On macOS and Linux, keep the file private:
 
@@ -46,6 +53,14 @@ chmod 600 ~/.personal-assistant/credentials.env
 On Windows, files in your user profile are already private to your account. Save the file as **All files** in Notepad, so it doesn't become `credentials.env.txt`. Any encoding works.
 
 The URL contains a private token and the password gives access to your iCloud data, so never commit either. Agent apps start MCP servers with only a few safe environment variables, so variables you `export` or `setx` don't reach the server. The file does.
+
+**Reminders need a separate one-time sign-in.** Apple Reminders live in iCloud's CloudKit service, which rejects app-specific passwords, so the server needs your real Apple ID password and a 2FA code — something an MCP server can never ask for over stdin/stdout. Run this once in a terminal:
+
+```bash
+personal-assistant-signin    # or: python -m personal_assistant.apple_reminder.client from the plugin folder
+```
+
+It signs in, stores the password in the system keychain and saves a trusted session in `~/.pyicloud`, which the server then reuses until Apple asks for 2FA again (roughly every two months — the reminder tools will tell you when to run it again). If you only want calendars, skip this; the calendar tools work without it.
 
 <details>
 <summary>Other places the server looks for credentials</summary>
@@ -75,7 +90,7 @@ Ready-made config files for each framework are in [`install/`](install/).
 | **Claude Desktop, Cursor, Windsurf, Cline, Gemini CLI** | [`install/mcp-servers.json`](install/mcp-servers.json) |
 | **VS Code (Copilot agent mode)** | [`install/vscode-mcp.json`](install/vscode-mcp.json) as `.vscode/mcp.json` |
 
-**Plugins** (nanobot, Claude Code, Codex) bring the server and the skill together. **Everywhere else**, add the server with the config file, then copy [`skills/calendar-access`](skills/calendar-access) into that app's skills folder:
+**Plugins** (nanobot, Claude Code, Codex) bring the server and the skills together. **Everywhere else**, add the server with the config file, then copy [`skills/calendar-access`](skills/calendar-access) and [`skills/apple-reminders`](skills/apple-reminders) into that app's skills folder:
 
 | App | Skills folder |
 |---|---|
@@ -123,7 +138,8 @@ Ask your agent "what's on my calendar this week?", or invoke the skill directly.
 
 - **`ICLOUD_USER is not set`** (or similar): `credentials.env` is missing, misnamed or in the wrong folder. The message lists every file the server looked in.
 - **Authentication errors from iCloud**: use an app-specific password. Your Apple ID password won't work.
-- **`Calendar '…' not found`**: the calendar ID must match an `id` from `get_calendars` exactly.
+- **`Calendar '…' not found`** / **`Reminders list '…' not found`** / **`Reminder '…' not found`**: the ID must match an `id` from `get_calendars`, `get_reminder_lists` or `get_reminders` exactly.
+- **Reminder tools ask for sign-in**: run `personal-assistant-signin` in a terminal. That means either no password is saved yet, or the trusted session expired and Apple wants a fresh 2FA code.
 - **The server doesn't start**: run the `uvx` command above in a terminal. If it sits there with no output, the server works: press Ctrl+C. Otherwise it prints the error.
 - **`uv` not found**: restart your agent app after installing `uv`, so it picks up the new `PATH`.
 
@@ -132,7 +148,7 @@ Ask your agent "what's on my calendar this week?", or invoke the skill directly.
 Run the server from a checkout:
 
 ```bash
-uv run --no-project --with "mcp>=1.26,<3" --with "caldav>=3,<4" --with "icalendar>=6" --with "recurring-ical-events>=3" --with requests --with python-dotenv server.py
+uv run --no-project --with "mcp>=1.26,<3" --with "caldav>=3,<4" --with "icalendar>=6" --with "recurring-ical-events>=3" --with requests --with python-dotenv --with "pyicloud>=2026.11" --with keyring --with tzlocal server.py
 ```
 
 Or install it as a command with `uv tool install .` and run `personal-assistant-mcp`.
@@ -162,8 +178,10 @@ personal-assistant/
 │   ├── app.py                    The shared MCP server (MCP SDK 1.x and 2.x)
 │   ├── server.py                 Loads every feature and runs the server
 │   ├── config.py                 Loads credentials with python-dotenv
-│   └── icloud_calendar/          Calendar feature: tools, CalDAV client, formatting
+│   ├── icloud_calendar/          Calendar feature: tools, CalDAV client, formatting
+│   └── apple_reminder/           Reminders feature: tools, pyicloud sign-in, formatting
 ├── skills/calendar-access/       When and how the agent should use the calendar tools
+├── skills/apple-reminders/       When and how the agent should use the reminder tools
 ├── plugin.json, mcp.json         nanobot and Codex (Agent Plugins format)
 ├── .claude-plugin/, .mcp.json    Claude Code plugin and marketplace
 ├── .agents/plugins/              Codex marketplace

@@ -3,13 +3,26 @@
     "personal-assistant": {
       "command": "uv",
       "args": [
-        "run", "--no-project",
-        "--with", "mcp>=2,<3",
-        "--with", "caldav>=3,<4",
-        "--with", "icalendar>=6",
-        "--with", "recurring-ical-events>=3",
-        "--with", "requests",
-        "--with", "python-dotenv",
+        "run",
+        "--no-project",
+        "--with",
+        "mcp>=2,<3",
+        "--with",
+        "caldav>=3,<4",
+        "--with",
+        "icalendar>=6",
+        "--with",
+        "recurring-ical-events>=3",
+        "--with",
+        "requests",
+        "--with",
+        "python-dotenv",
+        "--with",
+        "pyicloud>=2026.11",
+        "--with",
+        "keyring",
+        "--with",
+        "tzlocal",
         "${CLAUDE_PLUGIN_ROOT}/server.py"
       ]
     }

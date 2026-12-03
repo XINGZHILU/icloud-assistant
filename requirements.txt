@@ -1,5 +1,10 @@
 caldav
-mcp>=2
+mcp>=1.26,<3
+pydantic
+icalendar
 requests
 recurring_ical_events
 python-dotenv
+pyicloud>=2026.11
+keyring
+tzlocal

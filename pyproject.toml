@@ -1,6 +1,6 @@
 [project]
 name = "personal-assistant"
-version = "0.1.0"
+version = "0.2.0"
 description = "Personal Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars and lecture timetable."
 readme = "README.md"
 license = "MIT"
@@ -15,10 +15,14 @@ dependencies = [
     "recurring-ical-events>=3",
     "requests",
     "python-dotenv",
+    "pyicloud>=2026.11",
+    "keyring",
+    "tzlocal",
 ]
 
 [project.scripts]
 personal-assistant-mcp = "personal_assistant.server:main"
+personal-assistant-signin = "personal_assistant.apple_reminder.client:main"
 
 [build-system]
 requires = ["hatchling"]

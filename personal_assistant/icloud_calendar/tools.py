@@ -182,10 +182,10 @@ def edit_event(
     then pass only the fields to change: every parameter left null keeps its
     current value. For a repeating event, the id refers to the whole series
     and changes apply to every occurrence; this tool cannot change one
-    occurrence alone or delete an event. This writes to the user's real
-    calendar, so confirm the changes with them first if anything is unclear.
-    Returns the saved event's details. Fails if no calendar or event has that
-    id.
+    occurrence alone or delete an event. Call delete_event to delete an event.
+    This writes to the user's real calendar, so confirm the changes with them first
+    if anything is unclear. Returns the saved event's details. Fails if no calendar
+    or event has that id.
     """
     calendar = find_calendar(calendar_id)
     if calendar is None:
@@ -213,6 +213,33 @@ def edit_event(
     event.save()
 
     return get_event_dict(event)
+
+@mcp.tool()
+def delete_event(
+        calendar_id: CalendarId,
+        event_id: EventId,
+) -> dict:
+    """Permanently delete an event from one iCloud calendar.
+
+    Get the event's id from get_events, or reuse the id add_event returned. For a
+    repeating event, the id refers to the whole series and every occurrence is
+    deleted; this tool cannot delete one occurrence alone. Deleted events cannot be
+    restored, so always confirm with the user which event to delete before calling
+    this. Returns the deleted event's details. Fails if no calendar or event has that id.
+    """
+    calendar = find_calendar(calendar_id)
+    if calendar is None:
+        raise ToolError(
+            f"Calendar '{calendar_id}' not found. Call get_calendars for the list of calendar IDs."
+        )
+    try:
+        event = calendar.get_event_by_uid(event_id)
+    except NotFoundError:
+        raise ToolError(f"Event '{event_id}' not found in calendar '{calendar_id}'.")
+
+    deleted = get_event_dict(event)
+    event.delete()
+    return deleted
 
 @mcp.tool()
 def get_timetable(

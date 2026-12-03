@@ -1,11 +1,11 @@
 # Hermes Agent (Nous Research).
 # Merge into ~/.hermes/config.yaml, then run: hermes mcp test personal-assistant
-# Skill: hermes skills install https://raw.githubusercontent.com/YOUR-GITHUB-USER/personal-assistant/main/skills/calendar-access/SKILL.md
+# Skill: hermes skills install https://raw.githubusercontent.com/XINGZHILU/personal-assistant/main/skills/calendar-access/SKILL.md
 
 mcp_servers:
   personal-assistant:
     command: uvx
     args:
       - --from
-      - git+https://github.com/YOUR-GITHUB-USER/personal-assistant
+      - git+https://github.com/XINGZHILU/personal-assistant
       - personal-assistant-mcp

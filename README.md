@@ -61,13 +61,13 @@ The first place that sets a variable wins:
 
 ## 3. Install
 
-Replace `YOUR-GITHUB-USER` with the GitHub account the repo lives under. Ready-made config files for each framework are in [`install/`](install/).
+Ready-made config files for each framework are in [`install/`](install/).
 
 | Framework | How to install |
 |---|---|
 | **nanobot** | Plugin: copy this folder to `~/.nanobot/workspace/plugins/personal-assistant`, then enable it in **Apps → Ready → Agent Plugins** |
-| **Claude Code** | Plugin: `claude plugin marketplace add YOUR-GITHUB-USER/personal-assistant`, then `claude plugin install personal-assistant@personal-assistant` |
-| **Codex / ChatGPT desktop** | Plugin: `codex plugin marketplace add YOUR-GITHUB-USER/personal-assistant`, or the config in [`install/codex-config.toml`](install/codex-config.toml) |
+| **Claude Code** | Plugin: `claude plugin marketplace add XINGZHILU/personal-assistant`, then `claude plugin install personal-assistant@personal-assistant` |
+| **Codex / ChatGPT desktop** | Plugin: `codex plugin marketplace add XINGZHILU/personal-assistant`, or the config in [`install/codex-config.toml`](install/codex-config.toml) |
 | **OpenClaw** | [`install/openclaw.json5`](install/openclaw.json5) |
 | **Hermes Agent** | [`install/hermes-config.yaml`](install/hermes-config.yaml) |
 | **DeepSeek Harness** | Plugin: see [DeepSeek Harness notes](#deepseek-harness-notes) |
@@ -80,14 +80,14 @@ Replace `YOUR-GITHUB-USER` with the GitHub account the repo lives under. Ready-m
 |---|---|
 | Codex | `~/.agents/skills/` |
 | OpenClaw | `~/.openclaw/skills/` |
-| Hermes Agent | `hermes skills install https://raw.githubusercontent.com/YOUR-GITHUB-USER/personal-assistant/main/skills/calendar-access/SKILL.md` |
+| Hermes Agent | `hermes skills install https://raw.githubusercontent.com/XINGZHILU/personal-assistant/main/skills/calendar-access/SKILL.md` |
 
 Apps without skills still work. The tool descriptions carry most of the guidance.
 
 The config files run the server straight from GitHub with:
 
 ```bash
-uvx --from git+https://github.com/YOUR-GITHUB-USER/personal-assistant personal-assistant-mcp
+uvx --from git+https://github.com/XINGZHILU/personal-assistant personal-assistant-mcp
 ```
 
 The first start takes a little longer while `uv` downloads the dependencies.

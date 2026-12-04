@@ -2,14 +2,25 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "icloud-assistant",
   "displayName": "iCloud Assistant",
-  "version": "0.2.0",
-  "description": "Reads and writes the user's iCloud — calendar events, reminders and notes — for AI agents.",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's iCloud \u2014 calendars, reminders, mail, invites, notes, Drive files, photos, devices and account \u2014 for AI agents.",
   "suggestedPrompts": [
     "What's on my calendar this week?",
     "What's on my to-do list?",
     "Remind me to buy milk on Friday"
   ],
-  "author": { "name": "Xingzhi Lu" },
+  "author": {
+    "name": "Xingzhi Lu"
+  },
   "license": "MIT",
-  "keywords": ["calendar", "reminders", "icloud", "notes", "productivity"]
+  "keywords": [
+    "calendar",
+    "reminders",
+    "mail",
+    "icloud",
+    "notes",
+    "drive",
+    "photos",
+    "productivity"
+  ]
 }

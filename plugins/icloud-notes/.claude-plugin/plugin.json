@@ -1,0 +1,14 @@
+{
+  "name": "icloud-notes",
+  "displayName": "Apple Notes",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's Apple Notes \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "icloud"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-contacts",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud contacts \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "contacts",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Contacts",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Contacts",
+        "shortDescription": "Reads the user's iCloud contacts",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Contacts"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Contacts"
+    }
+  }
+}

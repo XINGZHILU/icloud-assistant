@@ -1,12 +1,18 @@
 {
   "name": "icloud-assistant",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "iCloud Assistant for DeepSeek Harness: installs @deepseek-ai/dsh-mcp-client and configures it to start the icloud-assistant MCP server.",
   "license": "MIT",
-  "files": ["package.json", "dsh", "skills"],
+  "files": [
+    "package.json",
+    "dsh",
+    "skills"
+  ],
   "dsh": {
-    "bundle": { "patch": "./dsh/cordis.patch.yml" }
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
   },
   "dependencies": {
     "@deepseek-ai/dsh-mcp-client": "0.2.3-alpha.2"

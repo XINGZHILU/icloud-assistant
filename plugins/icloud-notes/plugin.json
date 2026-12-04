@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-notes",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's Apple Notes \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "Apple Notes",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Apple Notes",
+        "shortDescription": "Your Apple Notes",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "Apple Notes"
+    },
+    "com.google.antigravity": {
+      "displayName": "Apple Notes"
+    }
+  }
+}

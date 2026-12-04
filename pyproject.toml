@@ -1,6 +1,6 @@
 [project]
 name = "icloud-assistant"
-version = "0.2.0"
+version = "0.3.0"
 description = "iCloud Assistant: an MCP server and agent plugin that gives AI agents access to the user's iCloud calendars, reminders, notes and contacts."
 readme = "README.md"
 license = "MIT"
@@ -18,6 +18,17 @@ dependencies = [
 
 [project.scripts]
 icloud-assistant-mcp = "icloud_assistant.server:main"
+icloud-calendar-mcp = "icloud_assistant.servers.calendar:main"
+icloud-reminders-mcp = "icloud_assistant.servers.reminders:main"
+icloud-mail-mcp = "icloud_assistant.servers.mail:main"
+icloud-invites-mcp = "icloud_assistant.servers.invites:main"
+icloud-contacts-mcp = "icloud_assistant.servers.contacts:main"
+icloud-notes-mcp = "icloud_assistant.servers.notes:main"
+icloud-drive-mcp = "icloud_assistant.servers.drive:main"
+icloud-photos-mcp = "icloud_assistant.servers.photos:main"
+icloud-devices-mcp = "icloud_assistant.servers.devices:main"
+icloud-hidemyemail-mcp = "icloud_assistant.servers.hidemyemail:main"
+icloud-account-mcp = "icloud_assistant.servers.account:main"
 icloud-assistant-signin = "icloud_assistant.icloud:main"
 
 [build-system]

@@ -1,1 +1,1 @@
-"""Contacts feature (work in progress)."""
+"""Contacts feature."""

@@ -25,6 +25,8 @@ class EventDict(TypedDict):
     calendar_id: str | None
     all_day: bool
     recurrence: str | None
+    alerts: list[int] | None
+    invitees: list[str]
 
 
 def _apple_to_datetime(value: Any, tz_name: str | None) -> datetime | None:
@@ -73,6 +75,90 @@ def split_tz(dt: datetime) -> tuple[datetime, str]:
     return dt.astimezone(ZoneInfo(local_name)).replace(tzinfo=None), local_name
 
 
+def _minutes_to_measurement(minutes: int) -> dict:
+    """Apple's alarm measurement for 'minutes before the event starts'.
+
+    Zero minutes means the alarm fires at the start time itself.
+    """
+    return {
+        "before": minutes > 0,
+        "weeks": minutes // (7 * 24 * 60),
+        "days": (minutes % (7 * 24 * 60)) // (24 * 60),
+        "hours": (minutes % (24 * 60)) // 60,
+        "minutes": minutes % 60,
+        "seconds": 0,
+    }
+
+
+def _measurement_to_minutes(measurement: Any) -> int | None:
+    """Apple's alarm measurement back to minutes before the event starts."""
+    if not isinstance(measurement, dict):
+        return None
+    try:
+        return (
+            int(measurement.get("weeks", 0)) * 7 * 24 * 60
+            + int(measurement.get("days", 0)) * 24 * 60
+            + int(measurement.get("hours", 0)) * 60
+            + int(measurement.get("minutes", 0))
+        )
+    except (TypeError, ValueError):
+        return None
+
+
+def _alarm_dict(event_guid: str, minutes: int) -> dict:
+    """An AppleAlarm-format dict, as the refresh endpoint takes in 'alarms'."""
+    return {
+        "guid": f"{event_guid}:{uuid4()}",
+        "pGuid": event_guid,
+        "messageType": "message",
+        "isLocationBased": False,
+        "measurement": _minutes_to_measurement(minutes),
+    }
+
+
+def _invitee_dict(email: str) -> dict:
+    """An AppleEventInvitee-format dict for the event's 'invitees' field."""
+    return {"email": email, "role": "REQ-PARTICIPANT", "inviteeStatus": "NEEDS-ACTION"}
+
+
+def set_alerts(event: dict, alerts: list[int]) -> None:
+    """Replace the event's alarms with one per minutes-before-start entry."""
+    event["alarms"] = [_alarm_dict(str(event.get("guid") or ""), m) for m in alerts]
+
+
+def set_invitees(event: dict, emails: list[str]) -> None:
+    """Replace the event's invitees with one invitee dict per email address."""
+    event["invitees"] = [_invitee_dict(email) for email in emails]
+
+
+def _alarms_to_alerts(alarms: Any) -> list[int] | None:
+    """Alarm dicts to minutes-before-start; None when the timing is unknown."""
+    if not alarms:
+        return []
+    alerts = []
+    for alarm in alarms:
+        if not isinstance(alarm, dict):
+            return None  # GUID-only alarms don't carry their timing
+        minutes = _measurement_to_minutes(alarm.get("measurement"))
+        if minutes is None:
+            return None
+        alerts.append(minutes)
+    return alerts
+
+
+def _invitee_emails(invitees: Any) -> list[str]:
+    """Invitee dicts or pyicloud's 'guid:email' strings to email addresses."""
+    emails = []
+    for invitee in invitees or []:
+        if isinstance(invitee, dict):
+            email = invitee.get("email")
+        else:
+            email = str(invitee).rsplit(":", maxsplit=1)[-1]
+        if email:
+            emails.append(str(email))
+    return emails
+
+
 def event_to_dict(raw: dict) -> EventDict:
     """Apple's raw event dict to the shape the tools return."""
     tz = raw.get("tz")
@@ -89,6 +175,8 @@ def event_to_dict(raw: dict) -> EventDict:
         "calendar_id": raw.get("pGuid"),
         "all_day": all_day,
         "recurrence": raw.get("recurrence"),
+        "alerts": _alarms_to_alerts(raw.get("alarms")),
+        "invitees": _invitee_emails(raw.get("invitees")),
     }
 
 
@@ -102,6 +190,8 @@ def new_event_dict(
     location: str,
     description: str,
     recurrence: str | None,
+    alerts: list[int] | None = None,
+    invitees: list[str] | None = None,
 ) -> dict:
     """A full Apple-format event dict for a new event.
 
@@ -144,6 +234,10 @@ def new_event_dict(
     }
     if recurrence:
         event["recurrence"] = recurrence
+    if alerts:
+        set_alerts(event, alerts)
+    if invitees:
+        set_invitees(event, invitees)
     return event
 
 
@@ -156,8 +250,14 @@ def apply_changes(
     location: str | None,
     description: str | None,
     recurrence: str | None,
+    alerts: list[int] | None = None,
+    invitees: list[str] | None = None,
 ) -> dict:
     """Apply the edit_event fields to a raw event dict fetched with get_event_detail."""
+    if alerts is not None:
+        set_alerts(event, alerts)
+    if invitees is not None:
+        set_invitees(event, invitees)
     if summary is not None:
         event["title"] = summary
     if location is not None:

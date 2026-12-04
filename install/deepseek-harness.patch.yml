@@ -31,5 +31,5 @@
         command: uvx
         args:
           - --from
-          - git+https://github.com/XINGZHILU/personal-assistant
+          - git+https://github.com/XINGZHILU/icloud-assistant
           - icloud-assistant-mcp

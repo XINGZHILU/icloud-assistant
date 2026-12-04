@@ -1,18 +1,21 @@
 ---
 name: calendar-access
-description: Use when you need to access the user's calendar, either to read what's on it (events, free time, what's next, this week's schedule) or to add, change or delete an event in it. Calls the icloud-assistant MCP server, which reads and writes the user's iCloud calendars.
+description: Use when you need to access the user's calendar, either to read what's on it (events, free time, what's next, this week's schedule) or to add, change or delete an event or calendar in it. Calls the icloud-assistant MCP server, which reads and writes the user's iCloud calendars.
 ---
 # Access the user's calendar with the `icloud-assistant` tools
 
-This skill reads and adds to the user's calendar through the calendar tools of
-the `icloud-assistant` MCP server. The tools' listed names may have a prefix,
-such as the server or plugin name; use whichever names your tool list shows.
+This skill reads and writes the user's calendar through the calendar tools of
+the `icloud-assistant` MCP server. The tools' listed names may have
+a prefix, such as the server or plugin name; use whichever names your tool
+list shows.
 
 | Tool | Use it to |
 |---|---|
 | `get_calendars` | List the IDs and names of the user's iCloud calendars. |
+| `add_calendar` | Create a new iCloud calendar. |
+| `remove_calendar` | Permanently remove an iCloud calendar and its events. |
 | `get_events` | Read events from one iCloud calendar between `start` and `end`. |
-| `add_event` | Add a one-off or repeating event to one iCloud calendar. |
+| `add_event` | Add a one-off or repeating event, with alerts and invitees. |
 | `edit_event` | Change an existing event's details by its ID. |
 | `delete_event` | Permanently delete an event by its ID. |
 
@@ -28,7 +31,9 @@ say so.
 
 - The user asks what's on their calendar, what's next, when they're free, or
   about a specific day, week or event.
-- The user asks you to add, put or schedule something in their calendar.
+- The user asks you to add, put or schedule something in their calendar, or
+  to invite someone or set a reminder on an event.
+- The user asks you to create a new calendar or remove one.
 - The user invokes this skill directly with `$calendar-access`.
 
 ## Times
@@ -80,9 +85,11 @@ For a repeating event, pass `recurrence` as an iCalendar RRULE value, such as
 `FREQ=WEEKLY;BYDAY=MO,WE` or `FREQ=DAILY;COUNT=10`. Add `UNTIL` to stop
 repeating on a date: `FREQ=WEEKLY;UNTIL=20261231T235959Z`.
 
-`add_event` can't invite people or set alerts. If the user asks for one of
-these, tell them it isn't supported and that they can do it in the Calendar
-app.
+For alerts, pass `alerts` as minutes before the event starts, one entry per
+alert: `[0, 10, 1440]` alerts at the start time, 10 minutes before and one
+day before. For attendees, pass `invitees` as a list of email addresses; each
+is sent an iCloud invitation. Both can be set in the same `add_event` call —
+there is no need to edit the event afterwards.
 
 ## Editing an event
 
@@ -90,9 +97,13 @@ app.
    For a repeating event, every occurrence shows the same ID — it refers to
    the whole series.
 2. **Call `edit_event` once** with the calendar ID, the event ID and only the
-   fields to change. Anything left as null keeps its current value; an empty
-   string clears `location`, `description` or `recurrence`.
-3. Changes apply to the whole event or series — it can't edit one occurrence
+   fields to change — several fields can change in one call. Anything left
+   as null keeps its current value; an empty string clears `location`,
+   `description` or `recurrence`; an empty `alerts` or `invitees` list
+   removes all alerts or invitees.
+3. `alerts` and `invitees` each replace the whole set: pass the full list the
+   event should end up with, not just the additions.
+4. Changes apply to the whole event or series — it can't edit one occurrence
    of a repeating event alone.
 
 ## Deleting an event
@@ -100,9 +111,19 @@ app.
 1. **Confirm with the user which event to delete.** `delete_event` is
    permanent: deleted events cannot be restored.
 2. **Find the event's ID** with `get_events`, then call `delete_event` once
-   with the calendar ID and event ID. For a repeating event, the ID refers to
-   the whole series and every occurrence is deleted — it can't delete one
+   with the calendar ID and event ID. For a repeating event, the ID refers
+   to the whole series and every occurrence is deleted — it can't delete one
    occurrence alone.
+
+## Adding and removing calendars
+
+- `add_calendar` creates a new iCloud calendar from a `title` and returns its
+  `id`, which the event tools then take as `calendar_id`. Confirm the name
+  with the user first if it isn't clear.
+- `remove_calendar` is permanent and **deletes every event in the calendar**
+  with it. Confirm the exact calendar with the user — by name and `id` from
+  `get_calendars` — before calling. To remove a single event, use
+  `delete_event` instead.
 
 ## If a tool fails or isn't available
 
@@ -117,10 +138,11 @@ app.
   plugin folder) in a terminal, which saves a trusted session the tools then
   reuse. Calendar, reminder and note tools share the same session.
 - **Anything else**, or the tools aren't in your tool list: tell the user that
-  the `icloud-assistant` MCP server isn't working, and include the error
-  message. Suggest they check that the server or plugin is enabled in their
-  agent app, that `credentials.env` is set up as the project's README
-  describes, and that the app's logs show `icloud-assistant` connecting.
+  the `icloud-assistant` MCP server isn't working, and include the
+  error message. Suggest they check that the server or plugin is enabled in
+  their agent app, that `credentials.env` is set up as the project's README
+  describes, and that the app's logs show `icloud-assistant`
+  connecting.
 - Never invent events or say a period is free when a call failed.
 
 ## Examples
@@ -134,3 +156,8 @@ User: add a supervision on Thursday at 4pm for an hour in Academic
 `summary` `Supervision`, `start` Thursday `16:00`, `end` Thursday `17:00`,
 with the user's UTC offset, and an empty `location` and `description` →
 confirm what was created.
+
+User: schedule lunch with Sam on Friday at noon, remind me 15 minutes before
+and invite sam@example.com
+→ `add_event` with `alerts` `[15]` and `invitees` `["sam@example.com"]` in
+the same call → confirm what was created.

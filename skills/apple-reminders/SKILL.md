@@ -12,9 +12,12 @@ tool list shows.
 | Tool | Use it to |
 |---|---|
 | `get_reminder_lists` | List the IDs, names and outstanding/completed counts of the user's reminder lists. |
-| `get_reminders` | Read the reminders in one list. |
-| `add_reminder` | Add a reminder, optionally as a subtask, to one list. |
-| `update_reminder` | Change, complete or reopen an existing reminder by its ID. |
+| `get_reminders` | Read the reminders in one list, with their tags, alerts, attachments and repeat rules. |
+| `add_reminder` | Add a reminder — optionally a subtask — with tags, early alerts, an Urgent or location alert in the same call. |
+| `update_reminder` | Change, complete or reopen an existing reminder by its ID, including adding/removing its tags and alerts. |
+| `set_reminder_recurrence` | Make a reminder repeat, change its repeat rule, or stop it repeating. |
+| `add_reminder_attachment` | Attach a URL to a reminder. |
+| `remove_reminder_attachment` | Remove an attachment from a reminder by its ID. |
 | `delete_reminder` | Delete a reminder and its subtasks by its ID. |
 
 ## When to use it
@@ -60,9 +63,16 @@ tool list shows.
 devices. Never add a reminder the user didn't ask for, and don't call it
 again to "retry" after a success.
 
-`add_reminder` can't create repeating reminders, location alerts or
-attachments. If the user asks for one of these, tell them it isn't supported
-and that they can do it in the Reminders app.
+Tags, alerts and extras can be set in the same `add_reminder` or
+`update_reminder` call: `tags`/`add_tags`/`remove_tags` (names, no '#'),
+`early_reminders` (strings like "6 hours" or "1 day", needing a due date;
+[] removes them on update), `urgent` (iOS Urgent alert — only works if a
+reminder was marked Urgent in the Reminders app before, or it fails), and
+`location_latitude`/`location_longitude` together for a location alert
+(addresses aren't geocoded; location alerts can't be removed afterwards).
+For a repeating reminder call `set_reminder_recurrence` (`frequency`
+daily/weekly/monthly/yearly, `interval`, `count`, or `clear` to stop), and
+`add_reminder_attachment`/`remove_reminder_attachment` for URL attachments.
 
 ## Changing a reminder
 

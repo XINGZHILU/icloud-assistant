@@ -1,10 +1,81 @@
 # Codex (CLI, IDE extension and the ChatGPT desktop app) without the plugin.
 # Append to ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
-# Then copy skills/calendar-access to ~/.agents/skills/calendar-access.
+# Remove the entries for services you don't want.
+# Skills live under plugins/icloud-<service>/skills/ in this repo.
 
-[mcp_servers.icloud-assistant]
+[mcp_servers.icloud-calendar]
 command = "uvx"
 args = [
-  "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-  "icloud-assistant-mcp",
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-calendar-mcp",
+]
+
+[mcp_servers.icloud-reminders]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-reminders-mcp",
+]
+
+[mcp_servers.icloud-mail]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-mail-mcp",
+]
+
+[mcp_servers.icloud-invites]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-invites-mcp",
+]
+
+[mcp_servers.icloud-contacts]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-contacts-mcp",
+]
+
+[mcp_servers.icloud-notes]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-notes-mcp",
+]
+
+[mcp_servers.icloud-drive]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-drive-mcp",
+]
+
+[mcp_servers.icloud-photos]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-photos-mcp",
+]
+
+[mcp_servers.icloud-devices]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-devices-mcp",
+]
+
+[mcp_servers.icloud-hidemyemail]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-hidemyemail-mcp",
+]
+
+[mcp_servers.icloud-account]
+command = "uvx"
+args = [
+  "--from", "git+https://github.com/XINGZHILU/icloud-assistant",
+  "icloud-account-mcp",
 ]

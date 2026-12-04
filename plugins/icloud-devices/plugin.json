@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-devices",
+  "version": "0.3.0",
+  "description": "Locates the user's Apple devices through Find My \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "find my",
+    "devices",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "Find My Devices",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Find My Devices",
+        "shortDescription": "Locates the user's Apple devices through Find My",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "Find My Devices"
+    },
+    "com.google.antigravity": {
+      "displayName": "Find My Devices"
+    }
+  }
+}

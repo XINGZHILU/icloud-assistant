@@ -5,10 +5,10 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field
 from pyicloud.exceptions import PyiCloudAPIResponseException
-from pyicloud.services.calendar import EventObject
+from pyicloud.services.calendar import CalendarObject, EventObject
 from tzlocal import get_localzone_name
 
-from icloud_assistant.app import mcp, ToolError
+from icloud_assistant.app import ToolError
 from icloud_assistant.calendar.calendars import get_calendar_list, find_calendar
 from icloud_assistant.calendar.client import get_calendar_service, post_event
 from icloud_assistant.calendar.events import (
@@ -69,6 +69,35 @@ Recurrence = Annotated[str | None, Field(
         "pass an empty string to make a repeating event stop repeating."
     ),
 )]
+NewAlerts = Annotated[list[int] | None, Field(
+    description=(
+        "Alerts for the event, as minutes before it starts: [0, 10, 1440] "
+        "alerts at the start time, 10 minutes before and one day before. "
+        "Pass null or [] for no alerts."
+    ),
+)]
+EditAlerts = Annotated[list[int] | None, Field(
+    description=(
+        "Alerts for the event, as minutes before it starts: [0, 10, 1440] "
+        "alerts at the start time, 10 minutes before and one day before. "
+        "Pass null to leave the current alerts unchanged, or [] to remove "
+        "them all."
+    ),
+)]
+NewInvitees = Annotated[list[str] | None, Field(
+    description=(
+        "Email addresses of people to invite to the event, for example "
+        "['sam@example.com']; each is sent an iCloud invitation. Pass null "
+        "or [] to invite no one."
+    ),
+)]
+EditInvitees = Annotated[list[str] | None, Field(
+    description=(
+        "Email addresses of the event's invitees, for example "
+        "['sam@example.com']; each is sent an iCloud invitation. Pass null "
+        "to leave the invitee list unchanged, or [] to remove everyone."
+    ),
+)]
 
 
 def _calendar_or_fail(calendar_id: str) -> dict:
@@ -94,7 +123,6 @@ def _aware(dt: datetime) -> datetime:
     return dt.replace(tzinfo=ZoneInfo(get_localzone_name()))
 
 
-@mcp.tool()
 def get_calendars() -> list[dict]:
     """List the user's iCloud calendars, with the IDs other tools take as calendar_id.
 
@@ -111,7 +139,50 @@ def get_calendars() -> list[dict]:
     } for calendar in get_calendar_list()]
 
 
-@mcp.tool()
+def add_calendar(
+        title: Annotated[str, Field(
+            description=(
+                "Name of the new calendar as it appears in the user's Calendar "
+                "apps, for example 'Work'."
+            ),
+        )],
+) -> dict:
+    """Create a new iCloud calendar.
+
+    This writes to the user's real iCloud account and the calendar syncs to
+    all their devices, so only call it when the user has asked for a new
+    calendar, and confirm the name with them first if anything is unclear.
+    Returns the new calendar's id and name; the id is what get_calendars
+    lists and what the event tools take as calendar_id.
+    """
+    if not title.strip():
+        raise ToolError("title must not be empty.")
+    calendar = CalendarObject(title=title)
+    try:
+        get_calendar_service().add_calendar(calendar)
+    except PyiCloudAPIResponseException as exc:
+        raise ToolError(f"iCloud refused to create calendar '{title}': {exc}")
+    return {"id": calendar.guid, "name": calendar.title, "read_only": False}
+
+
+def remove_calendar(calendar_id: CalendarId) -> dict:
+    """Permanently remove an iCloud calendar and every event in it.
+
+    Removing a calendar deletes all of its events with it and cannot be
+    undone, so always confirm with the user which calendar to remove before
+    calling this — get the id from get_calendars and double-check the name.
+    To remove a single event rather than a whole calendar, use delete_event.
+    Returns the removed calendar's id and name. Fails if no calendar has
+    that id.
+    """
+    calendar = _calendar_or_fail(calendar_id)
+    try:
+        get_calendar_service().remove_calendar(calendar_id)
+    except PyiCloudAPIResponseException as exc:
+        raise ToolError(f"iCloud refused to remove calendar '{calendar_id}': {exc}")
+    return {"id": calendar_id, "name": calendar.get("title"), "removed": True}
+
+
 def get_events(
         calendar_id: CalendarId,
         start: PeriodStart,
@@ -149,7 +220,6 @@ def get_events(
     return events
 
 
-@mcp.tool()
 def add_event(
         calendar_id: CalendarId,
         start: Annotated[datetime, Field(
@@ -175,15 +245,18 @@ def add_event(
             description="Notes for the event body. Pass an empty string if there are no notes.",
         )],
         recurrence: Recurrence = None,
+        alerts: NewAlerts = None,
+        invitees: NewInvitees = None,
 ) -> EventDict:
     """Create a new event in one of the user's iCloud calendars.
 
     This writes to the user's real calendar and syncs to all their devices, so
     only call it when the user has asked for the event, and confirm the details
     with them first if anything is unclear. Pass recurrence to create a
-    repeating event. It cannot invite attendees or set alerts. To change an
-    existing event, use edit_event. Returns the saved event's details,
-    including its id. Fails if no calendar has that id.
+    repeating event, alerts to attach reminders, and invitees to send iCloud
+    invitations — all in the same call. To change an existing event, use
+    edit_event. Returns the saved event's details, including its id. Fails if
+    no calendar has that id.
     """
     _calendar_or_fail(calendar_id)
     start_wall, start_tz = split_tz(start)
@@ -201,12 +274,13 @@ def add_event(
         location=location,
         description=description,
         recurrence=recurrence,
+        alerts=alerts,
+        invitees=invitees,
     )
     post_event(calendar_id, event)
     return event_to_dict(event)
 
 
-@mcp.tool()
 def edit_event(
         calendar_id: CalendarId,
         event_id: EventId,
@@ -222,14 +296,19 @@ def edit_event(
             description="New notes for the event body. Pass an empty string to remove them, null to leave them unchanged.",
         )] = None,
         recurrence: Recurrence = None,
+        alerts: EditAlerts = None,
+        invitees: EditInvitees = None,
 ) -> EventDict:
     """Change the details of an existing event in one iCloud calendar.
 
     Get the event's id from get_events, or reuse the id add_event returned,
     then pass only the fields to change: every parameter left null keeps its
-    current value. For a repeating event, the id refers to the whole series
-    and changes apply to every occurrence; this tool cannot change one
-    occurrence alone. Call delete_event to delete an event.
+    current value. Several fields can be updated in the same call — for
+    example a new start time plus a new set of alerts. alerts replaces the
+    event's alarms wholesale and invitees its attendee list; pass [] for
+    either to remove them all. For a repeating event, the id refers to the
+    whole series and changes apply to every occurrence; this tool cannot
+    change one occurrence alone. Call delete_event to delete an event.
     This writes to the user's real calendar, so confirm the changes with them first
     if anything is unclear. Returns the saved event's details. Fails if no calendar
     or event has that id.
@@ -244,12 +323,13 @@ def edit_event(
         location=location,
         description=description,
         recurrence=recurrence,
+        alerts=alerts,
+        invitees=invitees,
     )
     post_event(calendar_id, updated, etag=event.get("etag"))
     return event_to_dict(updated)
 
 
-@mcp.tool()
 def delete_event(
         calendar_id: CalendarId,
         event_id: EventId,
@@ -266,3 +346,15 @@ def delete_event(
     event = _event_or_fail(calendar_id, event_id)
     get_calendar_service().remove_event(EventObject(pguid=calendar_id, guid=event_id))
     return event_to_dict(event)
+
+
+TOOLS = (
+    get_calendars, add_calendar, remove_calendar,
+    get_events, add_event, edit_event, delete_event,
+)
+
+
+def register(mcp) -> None:
+    """Register this feature's tools on an MCP server."""
+    for tool in TOOLS:
+        mcp.tool()(tool)

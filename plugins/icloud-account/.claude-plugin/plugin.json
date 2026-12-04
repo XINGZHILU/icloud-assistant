@@ -1,0 +1,16 @@
+{
+  "name": "icloud-account",
+  "displayName": "iCloud Account",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud account \u2014 storage, devices and family \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "account",
+    "storage",
+    "family",
+    "icloud"
+  ]
+}

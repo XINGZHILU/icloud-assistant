@@ -1,11 +1,102 @@
 {
   "servers": {
-    "icloud-assistant": {
+    "icloud-calendar": {
       "type": "stdio",
       "command": "uvx",
       "args": [
-        "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-        "icloud-assistant-mcp"
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-calendar-mcp"
+      ]
+    },
+    "icloud-reminders": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-reminders-mcp"
+      ]
+    },
+    "icloud-mail": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-mail-mcp"
+      ]
+    },
+    "icloud-invites": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-invites-mcp"
+      ]
+    },
+    "icloud-contacts": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-contacts-mcp"
+      ]
+    },
+    "icloud-notes": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-notes-mcp"
+      ]
+    },
+    "icloud-drive": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-drive-mcp"
+      ]
+    },
+    "icloud-photos": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-photos-mcp"
+      ]
+    },
+    "icloud-devices": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-devices-mcp"
+      ]
+    },
+    "icloud-hidemyemail": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-hidemyemail-mcp"
+      ]
+    },
+    "icloud-account": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-account-mcp"
       ]
     }
   }

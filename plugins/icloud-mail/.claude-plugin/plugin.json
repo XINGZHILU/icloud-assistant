@@ -1,0 +1,15 @@
+{
+  "name": "icloud-mail",
+  "displayName": "iCloud Mail",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud Mail and drafts replies \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mail",
+    "email",
+    "icloud"
+  ]
+}

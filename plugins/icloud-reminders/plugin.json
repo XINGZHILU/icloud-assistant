@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-reminders",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's Apple Reminders \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "reminders",
+    "icloud",
+    "productivity"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Reminders",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Reminders",
+        "shortDescription": "Your Apple Reminders",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Reminders"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Reminders"
+    }
+  }
+}

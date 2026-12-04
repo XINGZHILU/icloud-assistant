@@ -1,0 +1,15 @@
+{
+  "name": "icloud-devices",
+  "displayName": "Find My Devices",
+  "version": "0.3.0",
+  "description": "Locates the user's Apple devices through Find My \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "find my",
+    "devices",
+    "icloud"
+  ]
+}

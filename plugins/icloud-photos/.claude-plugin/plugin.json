@@ -1,0 +1,15 @@
+{
+  "name": "icloud-photos",
+  "displayName": "iCloud Photos",
+  "version": "0.3.0",
+  "description": "Browses, uploads and manages the user's iCloud Photos and albums \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "photos",
+    "albums",
+    "icloud"
+  ]
+}

@@ -5,10 +5,130 @@
   },
   "plugins": [
     {
-      "name": "icloud-assistant",
+      "name": "icloud-calendar",
       "source": {
-        "source": "url",
-        "url": "https://github.com/XINGZHILU/personal-assistant.git"
+        "source": "local",
+        "path": "./plugins/icloud-calendar"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-reminders",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-reminders"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-mail",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-mail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-invites",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-invites"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-contacts",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-contacts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-notes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-notes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-drive",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-drive"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-photos",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-photos"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-devices",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-devices"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-hidemyemail",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-hidemyemail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "icloud-account",
+      "source": {
+        "source": "local",
+        "path": "./plugins/icloud-account"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,12 +1,113 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "icloud-assistant": {
+    "icloud-calendar": {
       "type": "local",
       "command": [
         "uvx",
-        "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-        "icloud-assistant-mcp"
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-calendar-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-reminders": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-reminders-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-mail": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-mail-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-invites": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-invites-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-contacts": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-contacts-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-notes": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-notes-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-drive": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-drive-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-photos": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-photos-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-devices": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-devices-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-hidemyemail": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-hidemyemail-mcp"
+      ],
+      "enabled": true
+    },
+    "icloud-account": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-account-mcp"
       ],
       "enabled": true
     }

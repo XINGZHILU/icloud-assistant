@@ -1,0 +1,15 @@
+{
+  "name": "icloud-hidemyemail",
+  "displayName": "Hide My Email",
+  "version": "0.3.0",
+  "description": "Creates and manages the user's Hide My Email addresses \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hide my email",
+    "email alias",
+    "icloud"
+  ]
+}

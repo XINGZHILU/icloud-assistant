@@ -1,0 +1,14 @@
+{
+  "name": "icloud-contacts",
+  "displayName": "iCloud Contacts",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud contacts \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "contacts",
+    "icloud"
+  ]
+}

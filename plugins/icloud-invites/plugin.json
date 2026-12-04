@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-invites",
+  "version": "0.3.0",
+  "description": "Reads and manages the user's Apple Invites events and RSVPs \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "invites",
+    "events",
+    "rsvp",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "Apple Invites",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Apple Invites",
+        "shortDescription": "Reads and manages the user's Apple Invites events and RSVPs",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "Apple Invites"
+    },
+    "com.google.antigravity": {
+      "displayName": "Apple Invites"
+    }
+  }
+}

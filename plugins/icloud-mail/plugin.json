@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-mail",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud Mail and drafts replies \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mail",
+    "email",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Mail",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Mail",
+        "shortDescription": "Reads the user's iCloud Mail and drafts replies",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Mail"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Mail"
+    }
+  }
+}

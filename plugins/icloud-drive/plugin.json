@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-drive",
+  "version": "0.3.0",
+  "description": "Browses, uploads and organises the user's iCloud Drive \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "drive",
+    "files",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Drive",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Drive",
+        "shortDescription": "Browses, uploads and organises the user's iCloud Drive",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Drive"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Drive"
+    }
+  }
+}

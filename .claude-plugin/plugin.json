@@ -1,8 +1,8 @@
 {
   "name": "icloud-assistant",
   "displayName": "iCloud Assistant",
-  "version": "0.2.0",
-  "description": "Reads and writes the user's iCloud — calendar events, reminders and notes — for AI agents.",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's iCloud \u2014 calendar events, reminders and notes \u2014 for AI agents.",
   "author": {
     "name": "Xingzhi Lu"
   },

@@ -1,11 +1,22 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "icloud-assistant",
-  "version": "0.2.0",
-  "description": "Reads and writes the user's iCloud — calendar events, reminders, notes and contacts — for AI agents.",
-  "author": { "name": "Xingzhi Lu" },
+  "version": "0.3.0",
+  "description": "Reads and writes the user's iCloud \u2014 calendars, reminders, mail, invites, notes, Drive files, photos, devices and account \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
   "license": "MIT",
-  "keywords": ["calendar", "reminders", "icloud", "notes", "productivity"],
+  "keywords": [
+    "calendar",
+    "reminders",
+    "mail",
+    "icloud",
+    "notes",
+    "drive",
+    "photos",
+    "productivity"
+  ],
   "extensions": {
     "dev.nanobot": {
       "displayName": "iCloud Assistant",
@@ -14,7 +25,7 @@
     "com.openai": {
       "interface": {
         "displayName": "iCloud Assistant",
-        "shortDescription": "Your iCloud calendar, reminders, notes and contacts",
+        "shortDescription": "Your iCloud: calendars, reminders, mail, notes, files, photos and account",
         "developerName": "Xingzhi Lu",
         "category": "Productivity"
       }

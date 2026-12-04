@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-calendar",
+  "version": "0.3.0",
+  "description": "Reads and writes the user's iCloud calendars and events \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "calendar",
+    "events",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Calendar",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Calendar",
+        "shortDescription": "Your iCloud calendars and events",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Calendar"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Calendar"
+    }
+  }
+}

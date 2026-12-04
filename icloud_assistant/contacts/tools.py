@@ -3,7 +3,6 @@ from typing import Annotated, Any, TypedDict
 
 from pydantic import Field
 
-from icloud_assistant.app import mcp
 from icloud_assistant.icloud import login
 
 
@@ -39,7 +38,6 @@ def _matches(contact: ContactDict, query: str) -> bool:
     return query.lower() in text.lower()
 
 
-@mcp.tool()
 def get_contacts(
         query: Annotated[str | None, Field(
             description=(
@@ -65,7 +63,6 @@ def get_contacts(
     return result
 
 
-@mcp.tool()
 def get_personal_info() -> ContactDict:
     """Read the user's own iCloud 'me' contact card.
 
@@ -85,3 +82,12 @@ def get_personal_info() -> ContactDict:
 
 if __name__ == "__main__":
     print(get_personal_info())
+
+
+TOOLS = (get_contacts, get_personal_info,)
+
+
+def register(mcp) -> None:
+    """Register this feature's tools on an MCP server."""
+    for tool in TOOLS:
+        mcp.tool()(tool)

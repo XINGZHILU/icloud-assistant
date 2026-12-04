@@ -1,0 +1,16 @@
+{
+  "name": "icloud-invites",
+  "displayName": "Apple Invites",
+  "version": "0.3.0",
+  "description": "Reads and manages the user's Apple Invites events and RSVPs \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "invites",
+    "events",
+    "rsvp",
+    "icloud"
+  ]
+}

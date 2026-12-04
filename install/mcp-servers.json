@@ -1,10 +1,91 @@
 {
   "mcpServers": {
-    "icloud-assistant": {
+    "icloud-calendar": {
       "command": "uvx",
       "args": [
-        "--from", "git+https://github.com/XINGZHILU/personal-assistant",
-        "icloud-assistant-mcp"
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-calendar-mcp"
+      ]
+    },
+    "icloud-reminders": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-reminders-mcp"
+      ]
+    },
+    "icloud-mail": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-mail-mcp"
+      ]
+    },
+    "icloud-invites": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-invites-mcp"
+      ]
+    },
+    "icloud-contacts": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-contacts-mcp"
+      ]
+    },
+    "icloud-notes": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-notes-mcp"
+      ]
+    },
+    "icloud-drive": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-drive-mcp"
+      ]
+    },
+    "icloud-photos": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-photos-mcp"
+      ]
+    },
+    "icloud-devices": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-devices-mcp"
+      ]
+    },
+    "icloud-hidemyemail": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-hidemyemail-mcp"
+      ]
+    },
+    "icloud-account": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/XINGZHILU/icloud-assistant",
+        "icloud-account-mcp"
       ]
     }
   }

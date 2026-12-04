@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "icloud-invites": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "--with",
+        "mcp>=1.26,<3",
+        "--with",
+        "python-dotenv",
+        "--with",
+        "pyicloud>=2026.11",
+        "--with",
+        "keyring",
+        "--with",
+        "tzlocal",
+        "--with",
+        "icloud-assistant @ git+https://github.com/XINGZHILU/icloud-assistant",
+        "${PLUGIN_ROOT}/server.py"
+      ]
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+}

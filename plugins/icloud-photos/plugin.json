@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-photos",
+  "version": "0.3.0",
+  "description": "Browses, uploads and manages the user's iCloud Photos and albums \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "photos",
+    "albums",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Photos",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Photos",
+        "shortDescription": "Browses, uploads and manages the user's iCloud Photos and albums",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Photos"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Photos"
+    }
+  }
+}

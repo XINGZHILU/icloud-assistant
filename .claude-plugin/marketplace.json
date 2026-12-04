@@ -1,14 +1,64 @@
 {
   "name": "icloud-assistant",
-  "description": "The iCloud Assistant plugin for AI agents.",
+  "description": "The iCloud Assistant plugins for AI agents.",
   "owner": {
     "name": "Xingzhi Lu"
   },
   "plugins": [
     {
-      "name": "icloud-assistant",
-      "source": "./",
-      "description": "Reads and writes the user's iCloud — calendar events, reminders and notes."
+      "name": "icloud-calendar",
+      "source": "./plugins/icloud-calendar",
+      "description": "Reads and writes the user's iCloud calendars and events."
+    },
+    {
+      "name": "icloud-reminders",
+      "source": "./plugins/icloud-reminders",
+      "description": "Reads and writes the user's Apple Reminders."
+    },
+    {
+      "name": "icloud-mail",
+      "source": "./plugins/icloud-mail",
+      "description": "Reads the user's iCloud Mail and drafts replies."
+    },
+    {
+      "name": "icloud-invites",
+      "source": "./plugins/icloud-invites",
+      "description": "Reads and manages the user's Apple Invites events and RSVPs."
+    },
+    {
+      "name": "icloud-contacts",
+      "source": "./plugins/icloud-contacts",
+      "description": "Reads the user's iCloud contacts."
+    },
+    {
+      "name": "icloud-notes",
+      "source": "./plugins/icloud-notes",
+      "description": "Reads and writes the user's Apple Notes."
+    },
+    {
+      "name": "icloud-drive",
+      "source": "./plugins/icloud-drive",
+      "description": "Browses, uploads and organises the user's iCloud Drive."
+    },
+    {
+      "name": "icloud-photos",
+      "source": "./plugins/icloud-photos",
+      "description": "Browses, uploads and manages the user's iCloud Photos and albums."
+    },
+    {
+      "name": "icloud-devices",
+      "source": "./plugins/icloud-devices",
+      "description": "Locates the user's Apple devices through Find My."
+    },
+    {
+      "name": "icloud-hidemyemail",
+      "source": "./plugins/icloud-hidemyemail",
+      "description": "Creates and manages the user's Hide My Email addresses."
+    },
+    {
+      "name": "icloud-account",
+      "source": "./plugins/icloud-account",
+      "description": "Reads the user's iCloud account \u2014 storage, devices and family."
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "icloud-account",
+  "version": "0.3.0",
+  "description": "Reads the user's iCloud account \u2014 storage, devices and family \u2014 for AI agents.",
+  "author": {
+    "name": "Xingzhi Lu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "account",
+    "storage",
+    "family",
+    "icloud"
+  ],
+  "extensions": {
+    "dev.nanobot": {
+      "displayName": "iCloud Account",
+      "category": "Productivity"
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "iCloud Account",
+        "shortDescription": "Your iCloud storage, devices and family",
+        "developerName": "Xingzhi Lu",
+        "category": "Productivity"
+      }
+    },
+    "com.claude.code": {
+      "displayName": "iCloud Account"
+    },
+    "com.google.antigravity": {
+      "displayName": "iCloud Account"
+    }
+  }
+}

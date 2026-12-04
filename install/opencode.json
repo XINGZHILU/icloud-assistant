@@ -9,7 +9,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-calendar-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-reminders": {
       "type": "local",
@@ -19,7 +20,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-reminders-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-mail": {
       "type": "local",
@@ -29,7 +31,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-mail-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-invites": {
       "type": "local",
@@ -39,7 +42,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-invites-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-contacts": {
       "type": "local",
@@ -49,7 +53,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-contacts-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-notes": {
       "type": "local",
@@ -59,7 +64,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-notes-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-drive": {
       "type": "local",
@@ -69,7 +75,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-drive-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-photos": {
       "type": "local",
@@ -79,7 +86,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-photos-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-devices": {
       "type": "local",
@@ -89,7 +97,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-devices-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-hidemyemail": {
       "type": "local",
@@ -99,7 +108,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-hidemyemail-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     },
     "icloud-account": {
       "type": "local",
@@ -109,7 +119,8 @@
         "git+https://github.com/XINGZHILU/icloud-assistant",
         "icloud-account-mcp"
       ],
-      "enabled": true
+      "enabled": true,
+      "protocol": "2026-07-28"
     }
   }
 }

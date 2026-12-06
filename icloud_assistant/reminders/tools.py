@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import Field
 from pyicloud.services.reminders import ListRemindersResult, Reminder, RemindersList
 from pyicloud.services.reminders.models import (

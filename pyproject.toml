@@ -8,7 +8,7 @@ authors = [{ name = "Xingzhi Lu" }]
 requires-python = ">=3.10"
 # Keep this list in step with the --with flags in mcp.json and .mcp.json.
 dependencies = [
-    "mcp>=1.26,<3",
+    "mcp>=1.26,<2",
     "pydantic>=2",
     "python-dotenv",
     "pyicloud>=2026.11",

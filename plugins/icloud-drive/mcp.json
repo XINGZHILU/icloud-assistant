@@ -7,7 +7,7 @@
         "run",
         "--no-project",
         "--with",
-        "mcp>=1.26,<3",
+        "mcp>=1.26,<2",
         "--with",
         "python-dotenv",
         "--with",

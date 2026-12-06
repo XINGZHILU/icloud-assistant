@@ -1,7 +1,7 @@
 """Apple Notes tools: the user's iCloud note folders and notes, through pyicloud."""
 from typing import Annotated, TypedDict
 
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.fastmcp.exceptions import ToolError
 from pydantic import Field
 from pyicloud.services.notes.exceptions import (
     NoteLockedError,

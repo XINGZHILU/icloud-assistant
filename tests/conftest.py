@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from mcp import Client
+from mcp.shared.memory import create_connected_server_and_client_session
 from pyicloud.services.reminders.models import Reminder, RemindersList
 
 import icloud_assistant.icloud as reminder_client
@@ -32,11 +32,11 @@ def call():
     """Call a tool through the real MCP protocol, in memory. Returns the tool's
     result as JSON data, or raises ToolCallError with the message the agent sees."""
     async def _call(name: str, **arguments):
-        async with Client(mcp) as client:
+        async with create_connected_server_and_client_session(mcp) as client:
             result = await client.call_tool(name, arguments)
-        if result.is_error:
+        if result.isError:
             raise ToolCallError(result.content[0].text)
-        data = result.structured_content
+        data = result.structuredContent
         if data is None:  # tools typed `-> dict` only return JSON text
             data = json.loads(result.content[0].text)
         elif isinstance(data, dict) and set(data) == {"result"}:

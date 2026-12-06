@@ -7,7 +7,7 @@ take, so the tools identify folders by `id` rather than by name.
 
 from typing import TypedDict
 
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.fastmcp.exceptions import ToolError
 from pyicloud.services.notes.models.dto import NoteFolder
 
 # The record name CloudKit uses for the "Recently Deleted" system folder.

@@ -1,6 +1,6 @@
 """What the agent sees: the server's tool list, descriptions and parameter docs."""
 import pytest
-from mcp import Client
+from mcp.shared.memory import create_connected_server_and_client_session
 
 from icloud_assistant.server import mcp
 
@@ -36,7 +36,7 @@ EXPECTED_TOOLS = {
 
 @pytest.fixture
 async def tools():
-    async with Client(mcp) as client:
+    async with create_connected_server_and_client_session(mcp) as client:
         return (await client.list_tools()).tools
 
 
@@ -53,7 +53,7 @@ async def test_every_parameter_has_a_description(tools):
     missing = [
         f"{tool.name}.{name}"
         for tool in tools
-        for name, schema in tool.input_schema.get("properties", {}).items()
+        for name, schema in tool.inputSchema.get("properties", {}).items()
         if not schema.get("description")
     ]
     assert missing == []
